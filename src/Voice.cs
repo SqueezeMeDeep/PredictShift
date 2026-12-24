@@ -57,11 +57,23 @@ sealed class Voice:IDisposable {
     string[] phrases;
     volatile bool decoding;
     int started;
-    public Voice(Host h){host=h;}
+    // Keep System.Speech types out of fields and the input loop. An unavailable
+    // Windows component must never prevent keyboard or dock operation.
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    static string[] AvailableLanguages(){
+        var installed=SpeechRecognitionEngine.InstalledRecognizers();
+        return Language.All.Keys.Where(lang=>installed.Any(r=>Language.Matches(lang,r.Culture.Name))).ToArray();
+    }
+    public Voice(Host h){
+        host=h;
+        try{host.speechLanguages=AvailableLanguages();}
+        catch{host.speechLanguages=new string[0];}
+    }
     public void Down(){
         if(mic!=null||decoding)return;
         phrases=host.Prepare(out command);
         if(phrases==null)return;
+        if(!host.speechLanguages.Contains(command.lang)){host.SayError("Speech pack unavailable.");return;}
         try{
             mic=new CaptureBuffer();mic.Begin();started=Environment.TickCount;host.listening=true;
         }catch{Dispose();host.SayError("Could not open the microphone. Check Windows input and privacy settings.");}
@@ -80,19 +92,30 @@ sealed class Voice:IDisposable {
         decoding=true;
         Task.Run(()=>{
             try{
-                var info=SpeechRecognitionEngine.InstalledRecognizers().Where(r=>r.Culture.TwoLetterISOLanguageName=="en").OrderByDescending(r=>r.Culture.Name=="en-US").FirstOrDefault();
-                if(info==null){host.SayError("Install the English speech pack in Windows language settings.");return;}
-                using(var engine=new SpeechRecognitionEngine(info))
-                using(var input=new MemoryStream(clip)){
-                    var builder=new GrammarBuilder{Culture=info.Culture};
-                    builder.Append(new Choices(grammar));engine.LoadGrammar(new Grammar(builder));
-                    engine.SetInputToAudioStream(input,new SpeechAudioFormatInfo(16000,AudioBitsPerSample.Sixteen,AudioChannel.Mono));
-                    var result=engine.Recognize();
-                    host.Spoken(capture,result?.Text??"",result?.Confidence??0f);
-                }
-            }catch{host.SayError("Speech recognition unavailable. Check your installed Windows English speech pack.");}
+                Decode(capture,grammar,clip);
+            }catch{host.SayError("Speech pack unavailable.");}
             finally{Array.Clear(clip,0,clip.Length);decoding=false;}
         });
+    }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    void Decode(Request capture,string[] grammar,byte[] clip){
+        var info=SpeechRecognitionEngine.InstalledRecognizers()
+            .Where(r=>Language.Matches(capture.lang,r.Culture.Name))
+            .OrderByDescending(r=>String.Equals(r.Culture.Name,capture.lang,StringComparison.OrdinalIgnoreCase)).FirstOrDefault();
+        if(info==null){host.SayError("Speech pack unavailable.");return;}
+        using(var engine=new SpeechRecognitionEngine(info))
+        using(var input=new MemoryStream(clip)){
+            var builder=new GrammarBuilder{Culture=info.Culture};
+            var choices=new Choices();
+            foreach(string phrase in grammar){
+                var option=new GrammarBuilder{Culture=info.Culture};
+                option.Append(phrase);choices.Add(option);
+            }
+            builder.Append(choices);engine.LoadGrammar(new Grammar(builder));
+            engine.SetInputToAudioStream(input,new SpeechAudioFormatInfo(16000,AudioBitsPerSample.Sixteen,AudioChannel.Mono));
+            var result=engine.Recognize();
+            host.Spoken(capture,result?.Text??"",result?.Confidence??0f);
+        }
     }
     public void Dispose(){host.listening=false;mic?.Dispose();mic=null;}
 }

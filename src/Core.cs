@@ -7,6 +7,8 @@ namespace PredictShift {
 public class Preset {
     public string id, q, alias;
     public int sec, art;
+    public string[] answers;
+    public string[] Labels(string lang)=>answers??Language.Get(lang).pair;
     public Preset() {}
     public Preset(string id,string title,string shortcut,int seconds,int icon) {
         this.id=id; q=title; alias=shortcut; sec=seconds; art=icon;
@@ -14,7 +16,7 @@ public class Preset {
 }
 public class Options {
     public bool voice=true,hotkeys=false;
-    public string ptt="F8";
+    public string ptt="F8",lang=Language.Default;
     public string[] keys={"F6","F7","F9","F10","F11","F12"};
 }
 public class Settings : Options {
@@ -31,11 +33,27 @@ public class Settings : Options {
     public string secret=Guid.NewGuid().ToString("N");
 }
 public class Round {
-    public string id,q,yes="Yes",no="No",yesId,noId;
-    public long end,y,n,users;
+    public string id,q;
+    public Choice[] outcomes;
+    public bool binary=>outcomes!=null&&Language.Binary(outcomes.Select(x=>x.title).ToArray());
+    public int Index(string action){
+        if(outcomes==null)return -1;
+        if(binary&&(action=="yes"||action=="no"))return action=="yes"?0:1;
+        for(int i=0;i<outcomes.Length;i++)if(action=="opt"+(i+1))return i;
+        return -1;
+    }
+    public bool SameChoices(Round other)=>other!=null&&id==other.id&&external==other.external&&
+        (external||outcomes!=null&&other.outcomes!=null&&outcomes.Length==other.outcomes.Length&&
+         outcomes.Select((v,i)=>v.id==other.outcomes[i].id&&v.title==other.outcomes[i].title).All(ok=>ok));
+    public static Round Practice(Preset v,string lang,long now,string id){
+        var choices=v.Labels(lang).Select((title,i)=>new Choice{title=title,id="demo"+i,
+            users=i==0?251:i==1?131:80/i,channel_points=i==0?848300:i==1?399200:330000/i}).ToArray();
+        return new Round{id=id,q=v.q,outcomes=choices,users=choices.Sum(x=>x.users),end=now+1000L*v.sec};
+    }
+    public long end,users;
     public bool locked,external;
 }
-public class Result { public string q,result; public long points; public bool demo; }
+public class Result { public string q,result,winner; public long points; public bool demo; }
 public class Request:Options {
     public string a,id,round="",confirm="",context="";
     public bool editing;
@@ -61,38 +79,66 @@ public class Controller {
     public string message="";
     public int messageId;
     string lastPreset;
+    public bool CanRepeat=>lastPreset!=null;
     bool live;
     long syncAt;
     public static readonly string[] ActionKeys={"start","lock","yes","no","refund","confirm"};
-    public static readonly string[] Commands={"lock prediction","resolve yes","resolve no","refund prediction","confirm refund","go back","stop repeat"};
+    Language Speech=>Language.Get(cfg.lang);
     const float SettlementConfidence=.88f;
     static string Id(){return Guid.NewGuid().ToString("N");}
-    public Controller(Settings config,IChannel channel){cfg=config;remote=channel;live=channel.Live;blocked=live;}
+    public Controller(Settings config,IChannel channel){cfg=config;if(!Language.All.ContainsKey(cfg.lang??""))cfg.lang=Language.Default;remote=channel;live=channel.Live;blocked=live;}
     public void Notify(string s){message=s;++messageId;}
     public Request Intent(string a){
-        return new Request {a=a,round=current?.id??"",confirm=ticket,context=context,id=cfg.presets.FirstOrDefault()?.id};
+        return new Request {a=a,lang=cfg.lang,round=current?.id??"",confirm=ticket,context=context,id=cfg.presets.FirstOrDefault()?.id};
     }
-    public IEnumerable<string> Phrases(){return cfg.presets.Select(x=>x.alias).Concat(Commands);}
-    public void Spoken(Request capture,string phrase,float confidence){
-        if(!cfg.voice||String.IsNullOrEmpty(phrase)||confidence<.78f||float.IsNaN(confidence))
-            throw new InvalidOperationException("Didn't catch that. Hold the key and try again.");
-        if(capture.context!=context||capture.round!=(current?.id??"")||capture.confirm!=ticket)
-            throw new InvalidOperationException("Prediction changed. Try again.");
-        phrase=phrase.Trim().ToLowerInvariant();
-        var item=cfg.presets.FirstOrDefault(p=>p.alias==phrase);
-        if(item!=null){capture.a="start";capture.id=item.id;}
-        else if(phrase=="lock prediction")capture.a="lock";
-        else if(phrase=="resolve yes"||phrase=="resolve no"){
-            Require(confidence>=SettlementConfidence,"Winner unclear. Hold the key and repeat the full command.");
-            capture.a=phrase=="resolve yes"?"yes":"no";
-            Execute(capture,true);
-            return;
+    public IEnumerable<string> Phrases(){
+        var cmd=Speech.commands;
+        if(current==null){
+            if(next>0){yield return cmd[6];yield break;}
+            foreach(var v in cfg.presets)yield return v.alias;
+            yield break;
         }
-        else if(phrase=="refund prediction")capture.a="refund";
-        else if(phrase=="go back")capture.a="back";
-        else if(phrase=="stop repeat")capture.a="stop";
-        else if(pending=="refund"&&phrase=="confirm refund"&&confidence>=SettlementConfidence)capture.a="confirm";
-        else throw new InvalidOperationException("No matching command. Nothing changed.");
+        if(external)yield break;
+        if(pending!=null)yield return cmd[5];
+        if(pending=="refund"){yield return cmd[4];yield break;}
+        if(pending==null){
+            if(!current.locked)yield return cmd[0];
+            yield return cmd[3];
+            if(repeat)yield return cmd[6];
+        }
+        for(int i=0;i<current.outcomes.Length;i++){
+            if(pending!=null&&current.Index(pending)!=i)continue;
+            if(current.binary)yield return cmd[i+1];
+            yield return Speech.Option(i);
+        }
+    }
+    public void Spoken(Request capture,string phrase,float confidence){
+        Require(cfg.voice&&!String.IsNullOrWhiteSpace(phrase)&&confidence>=.78f&&confidence<=1f,
+                "Didn't catch that. Hold the key and try again.");
+        Require(capture.context==context&&capture.lang==cfg.lang&&capture.round==(current?.id??"")&&capture.confirm==ticket,
+                "Prediction changed. Try again.");
+        phrase=Language.Normalize(phrase);
+        Require(Phrases().Contains(phrase),"No matching command. Nothing changed.");
+        if(current==null&&next==0){
+            var item=cfg.presets.FirstOrDefault(p=>p.alias==phrase);
+            Require(item!=null);capture.a="start";capture.id=item.id;
+        }else{
+            var c=Speech.commands;
+            if(phrase==c[0])capture.a="lock";
+            else if(phrase==c[3])capture.a="refund";
+            else if(phrase==c[5])capture.a="back";
+            else if(phrase==c[6])capture.a="stop";
+            else {
+                Require(confidence>=SettlementConfidence,"Winner unclear. Hold the key and repeat the full command.");
+                if(phrase==c[4]&&pending=="refund")capture.a="confirm";
+                else{
+                    int i=phrase==c[1]?0:phrase==c[2]?1:Array.FindIndex(Speech.numbers,n=>phrase==Speech.prefix+" "+n);
+                    Require(i>=0&&current!=null&&i<current.outcomes.Length);
+                    capture.a=current.binary?(i==0?"yes":"no"):"opt"+(i+1);
+                    Execute(capture,true);return;
+                }
+            }
+        }
         Run(capture);
     }
     void Clear(){pending=null;ticket="";until=0;}
@@ -111,8 +157,8 @@ public class Controller {
         if(live&&now>=syncAt){
             syncAt=now+((current==null&&!external)?9000:2500);
             Round actual=remote.Read();
-            if(actual?.id!=current?.id){
-                if(current!=null||actual!=null){Reset();current=actual;}
+            if(actual?.id!=current?.id||(actual!=null&&!actual.SameChoices(current))){
+                if(current!=null||actual!=null){Reset();current=actual;context=Id();}
             }else if(actual!=null)current=actual;
             external=current!=null&&current.external;
             blocked=false;
@@ -130,10 +176,15 @@ public class Controller {
     void Store(Preset v){
         Require(v!=null);
         v.q=(v.q??"").Trim();
-        v.alias=Regex.Replace((v.alias??"").ToLowerInvariant().Trim()," +"," ");
+        v.alias=Language.Normalize(v.alias);
         Require(v.q.Length>0&&v.q.Length<=45&&!v.q.Any(Char.IsControl),"Use a question of 1–45 characters.");
         Require(v.sec>=1&&v.sec<=1800&&v.art>=0&&v.art<6,"Choose 1–1800 seconds and an icon.");
-        Require(Regex.IsMatch(v.alias,@"\A[a-z ]{1,28}\z")&&!Commands.Contains(v.alias)&&v.alias!="confirm yes"&&v.alias!="confirm no"&&!cfg.presets.Any(x=>x.alias==v.alias&&x.id!=v.id),"Give each preset a unique English shortcut.");
+        Require(Regex.IsMatch(v.alias,@"\A[\p{L}\p{M} '’-]{1,28}\z")&&v.alias.Any(Char.IsLetter)&&!Language.Reserved(v.alias)&&
+            !cfg.presets.Any(x=>x.alias==v.alias&&x.id!=v.id),"Choose a unique voice shortcut.");
+        var labels=v.Labels(cfg.lang).Select(x=>(x??"").Trim().Normalize()).ToArray();
+        Require(labels.Length>=2&&labels.Length<=10&&labels.All(x=>x.Length>0&&x.Length<=25&&!x.Any(Char.IsControl))&&
+            labels.Distinct(StringComparer.OrdinalIgnoreCase).Count()==labels.Length,"Enter 2–10 unique answers of 1–25 characters.");
+        v.answers=v.answers==null?null:labels;
         if(String.IsNullOrEmpty(v.id)){v.id=Id();cfg.presets.Add(v);}
         else {int index=cfg.presets.FindIndex(p=>p.id==v.id);Require(index>=0);cfg.presets[index]=v;}
         Persist();
@@ -147,13 +198,19 @@ public class Controller {
             Require(r.keys.Distinct().Count()==6,"Pick a different key for each action.");
             Require(!r.keys.Contains(binding.Primary),"This key is assigned to an action. Choose another key.");
         }
+        Require(Language.All.ContainsKey(r.lang??""),"Choose a supported language.");
+        if(r.lang!=cfg.lang){Language.SwitchDefaults(cfg,r.lang);context=Id();Notify("");}
         cfg.ptt=r.ptt;cfg.keys=r.keys;cfg.hotkeys=r.hotkeys;cfg.voice=r.voice;
         Persist();Clear();
     }
     void Settle(string result){
+        int index=current.Index(result);
+        Require(result=="refund"||index>=0);
         Clear();
         Round finished=live?remote.Update(current,result):current;
-        history.Insert(0,new Result {q=finished.q,result=result=="refund"?"Refunded":(result=="yes"?finished.yes:finished.no)+" won",points=finished.y+finished.n,demo=!live});
+        Require(current.SameChoices(finished),"Check the latest result on Twitch.");
+        string winner=result=="refund"?null:finished.outcomes[index].title;
+        history.Insert(0,new Result {q=finished.q,winner=winner,result=winner==null?"Refunded":winner+" won",points=finished.outcomes.Sum(x=>x.channel_points),demo=!live});
         if(history.Count>20)history.RemoveAt(20);
         Notify(history[0].result+(live?"":" · Demo"));
         current=null;syncAt=Clock()+1500;
@@ -175,7 +232,7 @@ public class Controller {
             if(r.a=="remove"){Require(cfg.presets.RemoveAll(p=>p.id==r.id)>0);Persist();return;}
             Preset v=cfg.presets.FirstOrDefault(p=>p.id==r.id);
             Require(v!=null,"Create a preset first.");
-            current=live?remote.Start(v):new Round{id=Id(),q=v.q,y=848300,n=399200,users=382,end=Clock()+1000L*v.sec};
+            current=live?remote.Start(v):Round.Practice(v,cfg.lang,Clock(),Id());
             external=current.external;
             if(live&&!external)Notify("Twitch accepted the prediction.");
             lastPreset=v.id;syncAt=Clock()+1800;return;
@@ -198,9 +255,15 @@ public class Controller {
             return;
         }
         Require(pending==null,"Confirm or say “go back” first.");
-        Require(r.a=="yes"||r.a=="no"||r.a=="lock"||r.a=="refund");
+        Require(current.Index(r.a)>=0||r.a=="lock"||r.a=="refund");
+        Require(r.confirm==ticket,"Prediction changed. Try again.");
+        if(current.binary&&current.Index(r.a)>=0)r.a=current.Index(r.a)==0?"yes":"no";
         if(r.a!="refund"&&!current.locked){
-            if(live)current=remote.Update(current,"lock");else current.locked=true;
+            if(live){
+                Round locked=remote.Update(current,"lock");
+                if(!current.SameChoices(locked)){Fault();throw new Failed("Prediction changed. Try again.");}
+                current=locked;
+            }else current.locked=true;
             external=current.external;
             Require(!external&&current.locked&&current.id==r.round,"Verify the lock on Twitch.");
         }

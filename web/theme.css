@@ -153,3 +153,28 @@ dialog p.buildTag{font-size:11px;text-align:center;color:var(--dim);margin:10px 
 .play[disabled]{opacity:.52;cursor:default}
 @media(max-height:475px){.obs header{min-height:46px}.obs .item{min-height:59px;padding:5px 0}.obs footer,.obs #voice{min-height:43px}.obs .toolbar{padding-block:11px 2px}}
 @media(max-width:330px){#connection{padding:0 11px}.connectionLine{font-size:11px;gap:4px}}
+fieldset{border:none;padding:0;margin:14px 0;min-width:0}
+legend{font-size:12px;font-weight:700;padding:0 0 2px}
+.answerInput,.outcome{display:flex;align-items:center;gap:9px;min-width:0}
+.answerInput{margin-top:6px}
+.answerInput input{margin:0;font-size:13px;min-width:0}
+.answerInput .icon{min-width:26px}
+.num{display:grid;place-items:center;border-radius:6px;background:#39334c;color:#d9c6ff;font-size:12px;width:23px;height:23px;flex:none;font-weight:700}
+#addAnswer{color:var(--violet);padding:0;margin-top:6px}
+.standings{display:grid;gap:5px}
+.standings .stats{margin:9px 0 2px}
+.outcome{width:100%;min-height:42px;text-align:left;padding:5px 0;line-height:1.2;font-size:13px}
+button.outcome{padding:7px 9px;background:#302e3b}
+button.outcome svg{color:var(--violet)}
+.answerName{min-width:0;flex:1;overflow-wrap:anywhere;font-weight:650}
+.meter{display:block;margin-top:6px;background:#3c3c48;height:5px;border-radius:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:#74b6ff;border-radius:8px}
+.amount{text-align:right;color:#9eccff;font-weight:700}
+.amount small{display:block;margin-top:3px;color:var(--muted);font-size:11px;font-weight:400}
+[hidden]{display:none!important}
+.sub{flex-wrap:wrap;row-gap:3px}
+dialog, .pending,.hist,.bindTitle,button,.badge{overflow-wrap:anywhere}
+dialog .key select{flex:none}
+#packHint{margin-bottom:14px}
+.connectionLine>span{white-space:normal}
+@media(max-width:330px){.bindTitle{flex-wrap:wrap;gap:2px}#recordPTT{min-width:75px;padding:0 6px;max-width:47%}.new{max-width:53%}.toolbar h1{font-size:14px}.brand{flex-shrink:0}#demoTag{flex-shrink:1;min-width:0}.stats{flex-wrap:wrap}}

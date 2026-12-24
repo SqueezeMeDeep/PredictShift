@@ -7,6 +7,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../src/Core.cs" />
+    <Compile Include="../src/Language.cs" />
+    <EmbeddedResource Include="../web/speech.json" LogicalName="speech.json" />
     <Compile Include="../src/Shortcut.cs" />
     <EmbeddedResource Include="../web/keys.json" LogicalName="keys.json" />
     <Compile Include="../src/Twitch.cs" />

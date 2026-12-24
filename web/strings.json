@@ -1,0 +1,944 @@
+{
+ "Language": [
+  "Idioma",
+  "Langue",
+  "Sprache",
+  "Idioma"
+ ],
+ "Settings": [
+  "Ajustes",
+  "Paramètres",
+  "Einstellungen",
+  "Configurações"
+ ],
+ "History": [
+  "Historial",
+  "Historique",
+  "Verlauf",
+  "Histórico"
+ ],
+ "Demo": [
+  "Demo",
+  "Démo",
+  "Demo",
+  "Demo"
+ ],
+ "Offline": [
+  "Sin conexión",
+  "Hors ligne",
+  "Offline",
+  "Offline"
+ ],
+ "Presets": [
+  "Plantillas",
+  "Modèles",
+  "Vorlagen",
+  "Modelos"
+ ],
+ "New preset": [
+  "Nueva plantilla",
+  "Nouveau modèle",
+  "Neue Vorlage",
+  "Novo modelo"
+ ],
+ "Edit preset": [
+  "Editar plantilla",
+  "Modifier le modèle",
+  "Vorlage bearbeiten",
+  "Editar modelo"
+ ],
+ "Delete preset": [
+  "Eliminar plantilla",
+  "Supprimer le modèle",
+  "Vorlage löschen",
+  "Excluir modelo"
+ ],
+ "Delete preset?": [
+  "¿Eliminar plantilla?",
+  "Supprimer le modèle ?",
+  "Vorlage löschen?",
+  "Excluir modelo?"
+ ],
+ "Save preset": [
+  "Guardar plantilla",
+  "Enregistrer",
+  "Vorlage speichern",
+  "Salvar modelo"
+ ],
+ "Add a preset to start your first prediction.": [
+  "Crea una plantilla para tu primera predicción.",
+  "Crée un modèle pour ton premier pronostic.",
+  "Erstelle eine Vorlage für deine erste Vorhersage.",
+  "Crie um modelo para seu primeiro palpite."
+ ],
+ "Start prediction": [
+  "Iniciar predicción",
+  "Lancer le pronostic",
+  "Vorhersage starten",
+  "Iniciar palpite"
+ ],
+ "Question": [
+  "Pregunta",
+  "Question",
+  "Frage",
+  "Pergunta"
+ ],
+ "Voice shortcut": [
+  "Atajo de voz",
+  "Raccourci vocal",
+  "Sprachbefehl",
+  "Atalho de voz"
+ ],
+ "Spell out numbers.": [
+  "Escribe los números con letras.",
+  "Écris les nombres en lettres.",
+  "Schreibe Zahlen als Wörter.",
+  "Escreva os números por extenso."
+ ],
+ "Seconds": [
+  "Segundos",
+  "Secondes",
+  "Sekunden",
+  "Segundos"
+ ],
+ "Icon": [
+  "Icono",
+  "Icône",
+  "Symbol",
+  "Ícone"
+ ],
+ "Trophy": [
+  "Trofeo",
+  "Trophée",
+  "Pokal",
+  "Troféu"
+ ],
+ "Crosshair": [
+  "Mira",
+  "Viseur",
+  "Fadenkreuz",
+  "Mira"
+ ],
+ "Medal": [
+  "Medalla",
+  "Médaille",
+  "Medaille",
+  "Medalha"
+ ],
+ "Shield": [
+  "Escudo",
+  "Bouclier",
+  "Schild",
+  "Escudo"
+ ],
+ "Swords": [
+  "Espadas",
+  "Épées",
+  "Schwerter",
+  "Espadas"
+ ],
+ "Gamepad2": [
+  "Mando",
+  "Manette",
+  "Controller",
+  "Controle"
+ ],
+ "Answers": [
+  "Respuestas",
+  "Réponses",
+  "Antworten",
+  "Respostas"
+ ],
+ "Answer": [
+  "Respuesta",
+  "Réponse",
+  "Antwort",
+  "Resposta"
+ ],
+ "{0} answers": [
+  "{0} opciones",
+  "{0} choix",
+  "{0} Optionen",
+  "{0} opções"
+ ],
+ "Add answer": [
+  "Añadir respuesta",
+  "Ajouter une réponse",
+  "Antwort hinzufügen",
+  "Adicionar resposta"
+ ],
+ "Remove answer": [
+  "Quitar respuesta",
+  "Supprimer la réponse",
+  "Antwort entfernen",
+  "Remover resposta"
+ ],
+ "Delete": [
+  "Eliminar",
+  "Supprimer",
+  "Löschen",
+  "Excluir"
+ ],
+ "Close": [
+  "Cerrar",
+  "Fermer",
+  "Schließen",
+  "Fechar"
+ ],
+ "Cancel": [
+  "Cancelar",
+  "Annuler",
+  "Abbrechen",
+  "Cancelar"
+ ],
+ "Demo closed": [
+  "Demo cerrada",
+  "Démo terminée",
+  "Demo beendet",
+  "Demo encerrada"
+ ],
+ "Voting closed": [
+  "Votación cerrada",
+  "Votes clos",
+  "Abstimmung beendet",
+  "Votação encerrada"
+ ],
+ "Sample votes only": [
+  "Votos de prueba",
+  "Votes simulés",
+  "Teststimmen",
+  "Votos de teste"
+ ],
+ "Open on Twitch": [
+  "Abierta en Twitch",
+  "En cours sur Twitch",
+  "Auf Twitch aktiv",
+  "Aberto na Twitch"
+ ],
+ "Refund": [
+  "Devolver",
+  "Rembourser",
+  "Erstatten",
+  "Reembolsar"
+ ],
+ "points": [
+  "puntos",
+  "points",
+  "Punkte",
+  "pontos"
+ ],
+ "viewers": [
+  "espectadores",
+  "spectateurs",
+  "Zuschauer",
+  "espectadores"
+ ],
+ "Select the winner": [
+  "Elige la opción ganadora",
+  "Choisis le résultat gagnant",
+  "Gewinner auswählen",
+  "Escolha a opção vencedora"
+ ],
+ "Refund everyone?": [
+  "¿Devolver todos los puntos?",
+  "Rembourser tout le monde ?",
+  "Alle Punkte erstatten?",
+  "Devolver todos os pontos?"
+ ],
+ "Pay out “{0}”?": [
+  "¿Gana «{0}»?",
+  "« {0} » gagne ?",
+  "Gewinnt „{0}“?",
+  "“{0}” venceu?"
+ ],
+ "Say “{0}”": [
+  "Di «{0}»",
+  "Dis « {0} »",
+  "Sag „{0}“",
+  "Diga “{0}”"
+ ],
+ "Click Confirm": [
+  "Pulsa Confirmar",
+  "Clique sur Confirmer",
+  "Klicke auf Bestätigen",
+  "Clique em Confirmar"
+ ],
+ "Go back": [
+  "Volver",
+  "Retour",
+  "Zurück",
+  "Voltar"
+ ],
+ "Confirm": [
+  "Confirmar",
+  "Confirmer",
+  "Bestätigen",
+  "Confirmar"
+ ],
+ "{0} wins": [
+  "Gana {0}",
+  "{0} gagne",
+  "{0} gewinnt",
+  "{0} vence"
+ ],
+ "{0} won": [
+  "Ganó {0}",
+  "{0} a gagné",
+  "{0} hat gewonnen",
+  "{0} venceu"
+ ],
+ "Refunded": [
+  "Puntos devueltos",
+  "Points remboursés",
+  "Punkte erstattet",
+  "Pontos devolvidos"
+ ],
+ "Lock voting": [
+  "Cerrar votación",
+  "Clore les votes",
+  "Abstimmung beenden",
+  "Encerrar votação"
+ ],
+ "Auto-repeat": [
+  "Repetir automáticamente",
+  "Répétition automatique",
+  "Automatisch wiederholen",
+  "Repetição automática"
+ ],
+ "Next round starts in": [
+  "Próxima ronda en",
+  "Prochain tour dans",
+  "Nächste Runde in",
+  "Próxima rodada em"
+ ],
+ "Stop auto-repeat": [
+  "Dejar de repetir",
+  "Arrêter la répétition",
+  "Wiederholung stoppen",
+  "Parar repetição"
+ ],
+ "Connecting to PredictShift…": [
+  "Conectando a PredictShift…",
+  "Connexion à PredictShift…",
+  "Verbindung mit PredictShift…",
+  "Conectando ao PredictShift…"
+ ],
+ "Check this prediction on Twitch.": [
+  "Revisa esta predicción en Twitch.",
+  "Vérifie ce pronostic sur Twitch.",
+  "Prüfe diese Vorhersage auf Twitch.",
+  "Confira este palpite na Twitch."
+ ],
+ "Waiting for Twitch approval": [
+  "Esperando autorización de Twitch",
+  "Autorisation Twitch en attente",
+  "Warte auf Twitch-Freigabe",
+  "Aguardando autorização da Twitch"
+ ],
+ "Sign in to use voice commands": [
+  "Inicia sesión para usar la voz",
+  "Connecte-toi pour utiliser la voix",
+  "Für Sprachbefehle anmelden",
+  "Entre para usar comandos de voz"
+ ],
+ "Listening…": [
+  "Escuchando…",
+  "À l’écoute…",
+  "Hört zu…",
+  "Ouvindo…"
+ ],
+ "Voice off": [
+  "Voz desactivada",
+  "Voix désactivée",
+  "Spracheingabe aus",
+  "Voz desativada"
+ ],
+ "Hold {0} to talk": [
+  "Mantén {0} para hablar",
+  "Maintiens {0} pour parler",
+  "Zum Sprechen {0} halten",
+  "Segure {0} para falar"
+ ],
+ "Heard “{0}”": [
+  "Se oyó «{0}»",
+  "Reconnu « {0} »",
+  "Erkannt „{0}“",
+  "Ouvi “{0}”"
+ ],
+ "Voice commands": [
+  "Comandos de voz",
+  "Commandes vocales",
+  "Sprachbefehle",
+  "Comandos de voz"
+ ],
+ "Hold {0}, speak and release.": [
+  "Mantén {0}, habla y suelta la tecla.",
+  "Maintiens {0}, parle puis relâche.",
+  "Halte {0}, sprich und lass los.",
+  "Segure {0}, fale e solte."
+ ],
+ "Tap a phrase to simulate speech.": [
+  "Pulsa una frase para simular el comando.",
+  "Choisis une phrase pour simuler la commande.",
+  "Zum Testen einen Befehl antippen.",
+  "Toque em uma frase para simular o comando."
+ ],
+ "Install a compatible Windows speech pack and restart OBS.": [
+  "Instala un paquete de reconocimiento de voz compatible en Windows y reinicia OBS.",
+  "Installe un module de reconnaissance vocale Windows compatible et redémarre OBS.",
+  "Installiere ein kompatibles Windows-Paket zur Spracherkennung und starte OBS neu.",
+  "Instale um pacote compatível de reconhecimento de fala do Windows e reinicie o OBS."
+ ],
+ "Speech pack unavailable.": [
+  "Falta el reconocimiento de voz de Windows.",
+  "Reconnaissance vocale Windows indisponible.",
+  "Windows-Spracherkennung fehlt.",
+  "Reconhecimento de fala do Windows indisponível."
+ ],
+ "Start a saved prediction.": [
+  "Inicia una predicción guardada.",
+  "Lance un pronostic enregistré.",
+  "Gespeicherte Vorhersage starten.",
+  "Inicie um palpite salvo."
+ ],
+ "Close voting early.": [
+  "Cierra la votación antes de tiempo.",
+  "Clôture les votes plus tôt.",
+  "Abstimmung vorzeitig beenden.",
+  "Encerre a votação mais cedo."
+ ],
+ "A spoken winner pays out immediately.": [
+  "Al decir el ganador se reparten los puntos de inmediato.",
+  "Annoncer le gagnant distribue immédiatement les points.",
+  "Ein gesprochener Gewinner löst die Auszahlung sofort aus.",
+  "Dizer o vencedor distribui os pontos na hora."
+ ],
+ "Return all points.": [
+  "Devuelve todos los puntos.",
+  "Rembourse tous les points.",
+  "Alle Punkte erstatten.",
+  "Devolva todos os pontos."
+ ],
+ "Cancel a pending choice.": [
+  "Cancela una opción pendiente.",
+  "Annule le choix en attente.",
+  "Auswahl zurücknehmen.",
+  "Cancele uma escolha pendente."
+ ],
+ "Voice settings": [
+  "Ajustes de voz",
+  "Réglages vocaux",
+  "Spracheinstellungen",
+  "Configurações de voz"
+ ],
+ "Start first preset": [
+  "Iniciar primera plantilla",
+  "Lancer le premier modèle",
+  "Erste Vorlage starten",
+  "Iniciar primeiro modelo"
+ ],
+ "Lock": [
+  "Cerrar votación",
+  "Clore les votes",
+  "Abstimmung beenden",
+  "Encerrar votação"
+ ],
+ "Pick Yes": [
+  "Elegir Sí",
+  "Choisir Oui",
+  "Ja wählen",
+  "Escolher Sim"
+ ],
+ "Pick No": [
+  "Elegir No",
+  "Choisir Non",
+  "Nein wählen",
+  "Escolher Não"
+ ],
+ "Preview with sample points.": [
+  "Prueba con puntos simulados.",
+  "Aperçu avec points fictifs.",
+  "Vorschau mit Testpunkten.",
+  "Teste com pontos fictícios."
+ ],
+ "Practice build. No real Channel Points are used.": [
+  "Versión de prueba con puntos simulados.",
+  "Version de test avec points fictifs.",
+  "Testversion mit simulierten Punkten.",
+  "Versão de teste com pontos fictícios."
+ ],
+ "Sign in with Twitch": [
+  "Iniciar sesión con Twitch",
+  "Se connecter avec Twitch",
+  "Mit Twitch anmelden",
+  "Entrar com a Twitch"
+ ],
+ "Signed in on Twitch": [
+  "Sesión iniciada en Twitch",
+  "Connecté à Twitch",
+  "Bei Twitch angemeldet",
+  "Conectado à Twitch"
+ ],
+ "Disconnect Twitch": [
+  "Desconectar Twitch",
+  "Déconnecter Twitch",
+  "Twitch trennen",
+  "Desconectar Twitch"
+ ],
+ "Disconnect Twitch?": [
+  "¿Desconectar Twitch?",
+  "Déconnecter Twitch ?",
+  "Twitch trennen?",
+  "Desconectar Twitch?"
+ ],
+ "Manage active predictions on Twitch after disconnecting.": [
+  "Al desconectarte, gestiona la predicción activa en Twitch.",
+  "Après déconnexion, gère le pronostic en cours sur Twitch.",
+  "Verwalte laufende Vorhersagen anschließend auf Twitch.",
+  "Após desconectar, gerencie o palpite ativo na Twitch."
+ ],
+ "Exit practice": [
+  "Salir de la prueba",
+  "Quitter le test",
+  "Test beenden",
+  "Sair do teste"
+ ],
+ "Practice offline with sample points": [
+  "Practicar sin conexión",
+  "Tester avec des points fictifs",
+  "Offline mit Testpunkten üben",
+  "Praticar com pontos fictícios"
+ ],
+ "The dock and voice commands use this language.": [
+  "Este idioma se aplica al panel y a los comandos de voz.",
+  "Cette langue s’applique au panneau et aux commandes vocales.",
+  "Gilt für das Dock und die Sprachbefehle.",
+  "O painel e os comandos de voz usam este idioma."
+ ],
+ "Enable push-to-talk": [
+  "Activar pulsar para hablar",
+  "Activer le micro à la demande",
+  "Push-to-Talk aktivieren",
+  "Ativar pressione para falar"
+ ],
+ "Push-to-talk key": [
+  "Tecla para hablar",
+  "Touche du micro",
+  "Sprechtaste",
+  "Tecla para falar"
+ ],
+ "Reset to F8": [
+  "Restablecer F8",
+  "Rétablir F8",
+  "Zurück auf F8",
+  "Restaurar F8"
+ ],
+ "Change key": [
+  "Cambiar tecla",
+  "Changer la touche",
+  "Taste ändern",
+  "Trocar tecla"
+ ],
+ "Choose a key or record a shortcut like Ctrl + V.": [
+  "Elige una tecla o graba un atajo como Ctrl + V.",
+  "Choisis une touche ou enregistre un raccourci comme Ctrl + V.",
+  "Wähle eine Taste oder nimm ein Kürzel wie Strg + V auf.",
+  "Escolha uma tecla ou grave um atalho como Ctrl + V."
+ ],
+ "Enable action hotkeys": [
+  "Activar atajos de acciones",
+  "Activer les raccourcis",
+  "Aktionstasten aktivieren",
+  "Ativar atalhos de ação"
+ ],
+ "Keyboard and Stream Deck": [
+  "Teclado y Stream Deck",
+  "Clavier et Stream Deck",
+  "Tastatur und Stream Deck",
+  "Teclado e Stream Deck"
+ ],
+ "Yes and No keys only work on Yes/No predictions.": [
+  "Las teclas Sí y No solo funcionan en predicciones de Sí o No.",
+  "Les touches Oui et Non fonctionnent uniquement pour les choix Oui/Non.",
+  "Ja und Nein gelten nur für Ja/Nein-Vorhersagen.",
+  "As teclas Sim e Não só funcionam em palpites de Sim ou Não."
+ ],
+ "Save settings": [
+  "Guardar ajustes",
+  "Enregistrer",
+  "Speichern",
+  "Salvar configurações"
+ ],
+ "Recent predictions": [
+  "Predicciones recientes",
+  "Pronostics récents",
+  "Letzte Vorhersagen",
+  "Palpites recentes"
+ ],
+ "Your last 20 predictions will appear here.": [
+  "Aquí verás tus últimas 20 predicciones.",
+  "Tes 20 derniers pronostics apparaîtront ici.",
+  "Hier erscheinen deine letzten 20 Vorhersagen.",
+  "Seus últimos 20 palpites aparecerão aqui."
+ ],
+ "Approve on Twitch": [
+  "Autorizar en Twitch",
+  "Autoriser sur Twitch",
+  "Auf Twitch erlauben",
+  "Autorizar na Twitch"
+ ],
+ "Use this code at twitch.tv/activate if prompted.": [
+  "Si se solicita, usa este código en twitch.tv/activate.",
+  "Si demandé, saisis ce code sur twitch.tv/activate.",
+  "Gib diesen Code bei Bedarf auf twitch.tv/activate ein.",
+  "Se solicitado, use este código em twitch.tv/activate."
+ ],
+ "Reopen Twitch": [
+  "Volver a Twitch",
+  "Rouvrir Twitch",
+  "Twitch öffnen",
+  "Reabrir Twitch"
+ ],
+ "Checking Twitch connection…": [
+  "Verificando conexión…",
+  "Vérification de la connexion…",
+  "Prüfe Twitch-Verbindung…",
+  "Verificando conexão…"
+ ],
+ "Opening Twitch…": [
+  "Abriendo Twitch…",
+  "Ouverture de Twitch…",
+  "Twitch wird geöffnet…",
+  "Abrindo a Twitch…"
+ ],
+ "Choose a unique voice shortcut.": [
+  "Elige un atajo de voz único.",
+  "Choisis un raccourci vocal unique.",
+  "Wähle einen eindeutigen Sprachbefehl.",
+  "Escolha um atalho de voz exclusivo."
+ ],
+ "Enter 2–10 unique answers of 1–25 characters.": [
+  "Escribe de 2 a 10 respuestas distintas de 1 a 25 caracteres.",
+  "Entre 2 à 10 réponses différentes de 1 à 25 caractères.",
+  "Gib 2–10 verschiedene Antworten mit je 1–25 Zeichen ein.",
+  "Digite de 2 a 10 respostas diferentes com 1 a 25 caracteres."
+ ],
+ "This key is assigned to an action. Choose another key.": [
+  "Esta tecla ya está en uso. Elige otra.",
+  "Cette touche est déjà utilisée. Choisis-en une autre.",
+  "Taste bereits belegt. Wähle eine andere.",
+  "Esta tecla já está em uso. Escolha outra."
+ ],
+ "Choose a different function key for each action.": [
+  "Elige una tecla distinta para cada acción.",
+  "Choisis une touche différente par action.",
+  "Wähle für jede Aktion eine andere Taste.",
+  "Escolha uma tecla diferente para cada ação."
+ ],
+ "Press a key or mouse side button. Esc cancels.": [
+  "Pulsa una tecla o un botón lateral del ratón. Esc para cancelar.",
+  "Appuie sur une touche ou un bouton latéral de la souris. Échap pour annuler.",
+  "Drücke eine Taste oder eine seitliche Maustaste. Esc bricht ab.",
+  "Pressione uma tecla ou botão lateral do mouse. Esc cancela."
+ ],
+ "Choose a different key. Esc cancels.": [
+  "Elige otra tecla. Esc para cancelar.",
+  "Choisis une autre touche. Échap pour annuler.",
+  "Wähle eine andere Taste. Esc bricht ab.",
+  "Escolha outra tecla. Esc cancela."
+ ],
+ "Release {0} or press another key.": [
+  "Suelta {0} o pulsa otra tecla.",
+  "Relâche {0} ou appuie sur une autre touche.",
+  "Lass {0} los oder drücke eine weitere Taste.",
+  "Solte {0} ou pressione outra tecla."
+ ],
+ "Mouse": [
+  "Ratón",
+  "Souris",
+  "Maus",
+  "Mouse"
+ ],
+ "Letters": [
+  "Letras",
+  "Lettres",
+  "Buchstaben",
+  "Letras"
+ ],
+ "Numbers": [
+  "Números",
+  "Chiffres",
+  "Zahlen",
+  "Números"
+ ],
+ "Function keys": [
+  "Teclas de función",
+  "Touches de fonction",
+  "Funktionstasten",
+  "Teclas de função"
+ ],
+ "Modifiers": [
+  "Modificadores",
+  "Modificateurs",
+  "Modifikatortasten",
+  "Modificadores"
+ ],
+ "Keyboard": [
+  "Teclado",
+  "Clavier",
+  "Tastatur",
+  "Teclado"
+ ],
+ "Punctuation": [
+  "Puntuación",
+  "Ponctuation",
+  "Satzzeichen",
+  "Pontuação"
+ ],
+ "Number pad": [
+  "Teclado numérico",
+  "Pavé numérique",
+  "Ziffernblock",
+  "Teclado numérico"
+ ],
+ "Twitch accepted the prediction.": [
+  "Twitch aceptó la predicción.",
+  "Twitch a accepté le pronostic.",
+  "Twitch hat die Vorhersage angenommen.",
+  "A Twitch aceitou o palpite."
+ ],
+ "Didn't catch that. Hold the key and try again.": [
+  "No se entendió. Mantén la tecla y repite.",
+  "Je n’ai pas compris. Maintiens la touche et répète.",
+  "Nicht verstanden. Halte die Taste und versuche es erneut.",
+  "Não entendi. Segure a tecla e tente de novo."
+ ],
+ "Winner unclear. Hold the key and repeat the full command.": [
+  "Ganador dudoso. Mantén la tecla y repite el comando entero.",
+  "Résultat incertain. Maintiens la touche et répète la commande complète.",
+  "Gewinner unklar. Halte die Taste und wiederhole den ganzen Befehl.",
+  "Vencedor incerto. Segure a tecla e repita o comando inteiro."
+ ],
+ "No matching command. Nothing changed.": [
+  "Comando desconocido. Sin cambios.",
+  "Commande inconnue. Aucun changement.",
+  "Befehl unbekannt. Keine Änderung.",
+  "Comando desconhecido. Nada mudou."
+ ],
+ "Prediction changed. Try again.": [
+  "La predicción cambió. Inténtalo de nuevo.",
+  "Le pronostic a changé. Réessaie.",
+  "Vorhersage geändert. Versuche es erneut.",
+  "O palpite mudou. Tente novamente."
+ ],
+ "That action is no longer available.": [
+  "Esta acción ya no está disponible.",
+  "Cette action est indisponible.",
+  "Diese Aktion ist nicht mehr verfügbar.",
+  "Essa ação não está mais disponível."
+ ],
+ "Confirmation expired. No points moved.": [
+  "Confirmación caducada. No se movieron puntos.",
+  "Confirmation expirée. Aucun point transféré.",
+  "Bestätigung abgelaufen. Keine Punkte übertragen.",
+  "A confirmação expirou. Nenhum ponto foi transferido."
+ ],
+ "Check the latest result on Twitch.": [
+  "Comprueba el resultado en Twitch.",
+  "Vérifie le résultat sur Twitch.",
+  "Prüfe das Ergebnis auf Twitch.",
+  "Confira o resultado na Twitch."
+ ],
+ "Check Channel Points on Twitch.": [
+  "Comprueba los puntos del canal en Twitch.",
+  "Vérifie les points de chaîne sur Twitch.",
+  "Prüfe die Kanalpunkte auf Twitch.",
+  "Confira os pontos do canal na Twitch."
+ ],
+ "Check Twitch permissions and Channel Points.": [
+  "Revisa los permisos y puntos del canal en Twitch.",
+  "Vérifie les autorisations et les points de chaîne Twitch.",
+  "Prüfe Twitch-Berechtigungen und Kanalpunkte.",
+  "Confira as permissões e os pontos do canal na Twitch."
+ ],
+ "Finish the current round first.": [
+  "Termina primero la ronda actual.",
+  "Termine d’abord le tour en cours.",
+  "Beende zuerst die aktuelle Runde.",
+  "Termine a rodada atual primeiro."
+ ],
+ "Wait for Twitch to sync first.": [
+  "Espera a que Twitch se sincronice.",
+  "Attends la synchronisation de Twitch.",
+  "Warte auf die Twitch-Synchronisierung.",
+  "Aguarde a sincronização com a Twitch."
+ ],
+ "Start a prediction first.": [
+  "Inicia primero una predicción.",
+  "Lance d’abord un pronostic.",
+  "Starte zuerst eine Vorhersage.",
+  "Inicie um palpite primeiro."
+ ],
+ "Create a preset first.": [
+  "Crea primero una plantilla.",
+  "Crée d’abord un modèle.",
+  "Erstelle zuerst eine Vorlage.",
+  "Crie um modelo primeiro."
+ ],
+ "Only predictions started here can repeat.": [
+  "Solo puedes repetir predicciones iniciadas aquí.",
+  "Seuls les pronostics lancés ici peuvent être répétés.",
+  "Nur hier gestartete Vorhersagen sind wiederholbar.",
+  "Só é possível repetir palpites iniciados aqui."
+ ],
+ "Choose Go back before changing the result.": [
+  "Pulsa Volver antes de cambiar el resultado.",
+  "Clique sur Retour avant de changer le résultat.",
+  "Klicke vor einer Änderung auf Zurück.",
+  "Clique em Voltar antes de mudar o resultado."
+ ],
+ "Confirm or say “go back” first.": [
+  "Confirma o di «volver atrás».",
+  "Confirme ou dis « retour ».",
+  "Bestätige oder sag „zurück“.",
+  "Confirme ou diga “voltar”."
+ ],
+ "Use a question of 1–45 characters.": [
+  "Usa de 1 a 45 caracteres para la pregunta.",
+  "Utilise 1 à 45 caractères pour la question.",
+  "Die Frage darf 1–45 Zeichen haben.",
+  "Use de 1 a 45 caracteres na pergunta."
+ ],
+ "Choose 1–1800 seconds and an icon.": [
+  "Elige de 1 a 1800 segundos y un icono.",
+  "Choisis 1 à 1800 secondes et une icône.",
+  "Wähle 1–1800 Sekunden und ein Symbol.",
+  "Escolha de 1 a 1800 segundos e um ícone."
+ ],
+ "Choose a valid push-to-talk shortcut.": [
+  "Elige una tecla válida para hablar.",
+  "Choisis une touche valide pour parler.",
+  "Wähle eine gültige Sprechtaste.",
+  "Escolha uma tecla válida para falar."
+ ],
+ "Could not open the microphone. Check Windows input and privacy settings.": [
+  "Revisa la entrada de micrófono y los permisos de Windows.",
+  "Vérifie le microphone et les autorisations de Windows.",
+  "Prüfe den Mikrofoneingang und die Windows-Berechtigungen.",
+  "Confira o microfone e as permissões do Windows."
+ ],
+ "Hold the key until you finish speaking.": [
+  "Mantén la tecla hasta que termines de hablar.",
+  "Maintiens la touche jusqu’à la fin de la phrase.",
+  "Halte die Taste bis zum Ende des Befehls.",
+  "Segure a tecla até terminar de falar."
+ ],
+ "Voice timed out. Use one short phrase and release.": [
+  "Tiempo agotado. Di una frase corta y suelta la tecla.",
+  "Délai dépassé. Dis une courte phrase et relâche.",
+  "Zeit abgelaufen. Sprich kurz und lass los.",
+  "Tempo esgotado. Diga uma frase curta e solte a tecla."
+ ],
+ "Twitch is unreachable. Check your connection and retry.": [
+  "No se puede acceder a Twitch. Revisa tu conexión.",
+  "Twitch est inaccessible. Vérifie ta connexion.",
+  "Twitch nicht erreichbar. Prüfe deine Verbindung.",
+  "A Twitch está inacessível. Verifique a conexão."
+ ],
+ "Twitch rate limit. Wait a moment and retry.": [
+  "Límite de Twitch. Espera un momento y reintenta.",
+  "Limite Twitch atteinte. Patiente puis réessaie.",
+  "Twitch-Limit erreicht. Warte kurz und versuche es erneut.",
+  "Limite da Twitch atingido. Aguarde e tente de novo."
+ ],
+ "Session expired. Connect Twitch again.": [
+  "Sesión caducada. Vuelve a conectar Twitch.",
+  "Session expirée. Reconnecte Twitch.",
+  "Sitzung abgelaufen. Verbinde Twitch erneut.",
+  "Sessão expirada. Reconecte a Twitch."
+ ],
+ "Sign-in failed. Request another code.": [
+  "Error de inicio de sesión. Pide otro código.",
+  "Connexion impossible. Demande un autre code.",
+  "Anmeldung fehlgeschlagen. Fordere einen neuen Code an.",
+  "Falha ao entrar. Peça outro código."
+ ],
+ "Twitch sign-in expired. Request a new code.": [
+  "Código caducado. Solicita otro.",
+  "Code expiré. Demande un autre code.",
+  "Code abgelaufen. Fordere einen neuen an.",
+  "O código expirou. Peça outro."
+ ],
+ "Use the activation code if the browser did not open.": [
+  "Si no se abrió el navegador, usa el código.",
+  "Si le navigateur ne s’ouvre pas, utilise le code.",
+  "Öffnet sich der Browser nicht, nutze den Code.",
+  "Se o navegador não abrir, use o código."
+ ],
+ "Twitch rejected this preset (400). Check Channel Points, the preset and any open round.": [
+  "Twitch rechazó la plantilla (400). Revisa los puntos del canal y las rondas abiertas.",
+  "Twitch a refusé le modèle (400). Vérifie les points de chaîne et le tour en cours.",
+  "Twitch lehnt die Vorlage ab (400). Prüfe Kanalpunkte und offene Runden.",
+  "A Twitch recusou o modelo (400). Confira os pontos do canal e rodadas abertas."
+ ],
+ "Waiting for PredictShift. Restart OBS if this continues.": [
+  "Esperando a PredictShift. Si continúa, reinicia OBS.",
+  "En attente de PredictShift. Redémarre OBS si ça persiste.",
+  "Warte auf PredictShift. Starte OBS bei Bedarf neu.",
+  "Aguardando o PredictShift. Reinicie o OBS se persistir."
+ ],
+ "Restart OBS to refresh the session.": [
+  "Reinicia OBS para renovar la sesión.",
+  "Redémarre OBS pour actualiser la session.",
+  "Starte OBS für eine neue Sitzung neu.",
+  "Reinicie o OBS para renovar a sessão."
+ ],
+ "Connected": [
+  "Conectado",
+  "Connecté",
+  "Verbunden",
+  "Conectado"
+ ],
+ "Reconnected to PredictShift": [
+  "Reconexión a PredictShift",
+  "Reconnecté à PredictShift",
+  "Wieder mit PredictShift verbunden",
+  "Reconectado ao PredictShift"
+ ],
+ "OBS is closing.": [
+  "OBS se está cerrando.",
+  "Fermeture d’OBS.",
+  "OBS wird beendet.",
+  "O OBS está fechando."
+ ],
+ "Finish or cancel Twitch sign-in first.": [
+  "Termina o cancela el inicio de sesión de Twitch.",
+  "Termine ou annule la connexion Twitch.",
+  "Schließe die Twitch-Anmeldung ab oder brich sie ab.",
+  "Conclua ou cancele a entrada na Twitch."
+ ],
+ "Signed out locally. Remove the connection in Twitch settings.": [
+  "Sesión local cerrada. Quita la conexión en los ajustes de Twitch.",
+  "Déconnexion locale. Supprime la connexion dans les paramètres Twitch.",
+  "Lokal abgemeldet. Entferne die Verbindung in den Twitch-Einstellungen.",
+  "Você saiu neste computador. Remova a conexão nas configurações da Twitch."
+ ],
+ "Keyboard input unavailable. Use the dock buttons until you restart OBS.": [
+  "Usa los botones del panel hasta reiniciar OBS.",
+  "Utilise les boutons du panneau jusqu’au redémarrage d’OBS.",
+  "Nutze bis zum Neustart von OBS die Tasten im Dock.",
+  "Use os botões do painel até reiniciar o OBS."
+ ],
+ "Twitch declined sign-in. Check for an updated PredictShift installer.": [
+  "Twitch rechazó el acceso. Busca una actualización de PredictShift.",
+  "Twitch refuse la connexion. Vérifie les mises à jour de PredictShift.",
+  "Twitch lehnt die Anmeldung ab. Prüfe PredictShift auf Updates.",
+  "A Twitch recusou o acesso. Procure uma atualização do PredictShift."
+ ],
+ "Could not refresh Twitch. Retrying shortly.": [
+  "No se pudo renovar la sesión. Reintentando…",
+  "Échec du renouvellement. Nouvel essai en cours…",
+  "Sitzung konnte nicht erneuert werden. Neuer Versuch folgt.",
+  "Não foi possível renovar a sessão. Tentando novamente…"
+ ]
+}
