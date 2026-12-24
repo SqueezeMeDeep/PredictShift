@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <DefineConstants>PORTABLE_TEST</DefineConstants>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../src/Core.cs" />
+    <Compile Include="../src/Shortcut.cs" />
+    <EmbeddedResource Include="../web/keys.json" LogicalName="keys.json" />
+    <Compile Include="../src/Twitch.cs" />
+    <Compile Include="../src/Host.cs" />
+  </ItemGroup>
+</Project>
