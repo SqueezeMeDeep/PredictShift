@@ -8,7 +8,7 @@ SetCompressor /SOLID lzma
 !include "StrFunc.nsh"
 ${StrStr}
 ${UnStrStr}
-!define VERSION "0.2.3"
+!define VERSION "0.3.0"
 !define ARP "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PredictShift"
 !ifdef PUBLISH
   !define FLAVOR ""
@@ -19,7 +19,7 @@ ${UnStrStr}
 !endif
 Name "PredictShift for OBS"
 OutFile "../out/PredictShift-${VERSION}${FLAVOR}-Setup-x64.exe"
-VIProductVersion "0.2.3.0"
+VIProductVersion "0.3.0.0"
 VIAddVersionKey "ProductName" "PredictShift for OBS"
 VIAddVersionKey "ProductVersion" "${VERSION}"
 VIAddVersionKey "FileVersion" "${VERSION}"
