@@ -61,3 +61,32 @@ python tools/package.py out/PredictShift-0.3.0-Setup-x64.exe out/extracted dist
 ~~~
 
 For a new version, update the release references and installer and runtime version numbers together. Run the tests before tagging. Review the source tree for personal settings, tokens, local logs and generated files.
+
+## Release note template
+
+For every release, update [RELEASE.md](RELEASE.md) and use its contents as the GitHub release description. Keep these five headings in order. Start with a direct installer link, the version, supported OBS and Windows versions, and signing status. Replace the prompts below with changes since the previous tag. If a section has no changes, say so in one line.
+
+~~~markdown
+## ✨ What's New
+
+- Describe a new feature and where streamers can find it.
+
+## 🐛 Bug Fixes
+
+- Describe the symptom, when it happened and what changed. Include only verified fixes.
+
+## ⚡ Improvements
+
+- Explain what works better for existing users and which settings carry over.
+
+## ⚠️ Known Issues
+
+- List remaining limitations, workarounds and anything that still needs live testing.
+
+## 📥 Installation Instructions
+
+1. Link the installer for this tag and explain how to upgrade.
+2. Give first-time setup steps and a quick way to check the installation.
+~~~
+
+Before publishing, preview the Markdown, verify that each download matches the tag and check all uploaded files against the local SHA-256 checksums. Keep existing release tags and downloads intact when correcting notes.
