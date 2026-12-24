@@ -1,9 +1,9 @@
-PredictShift 0.2.3   |   Twitch edition   |   OBS Studio 33 for Windows x64
+PredictShift 0.3.0   |   Twitch edition   |   OBS Studio 33 for Windows x64
 
 1. Close OBS. If you have the practice plugin, install this version over
    it. Your presets and shortcuts are kept. If you ran the old 0.1 tray
    app, quit it so it cannot respond to the same keys.
-2. Run PredictShift-0.2.3-Setup-x64.exe. This test build is unsigned.
+2. Run PredictShift-0.3.0-Setup-x64.exe. This test build is unsigned.
 3. Reopen OBS normally. If hidden, select Docks > PredictShift.
 4. Click Sign in with Twitch above the presets. Check the broadcaster
    account and approve prediction management. If the browser does not
@@ -23,11 +23,21 @@ Change push-to-talk
   Action hotkeys must use different keys. Pick a shortcut you won't hit
   by accident while playing. The shortcut is global while OBS is running.
 
-Use the Windows default mic on your OBS PC with English speech enabled.
+In Settings choose Language and save. The dock supports English, Spanish,
+French, German and Brazilian Portuguese. Voice requires a matching Windows
+speech recognizer on the OBS PC. The buttons work without a speech pack.
+Use the microphone button to find the commands for the selected language.
+
+Choose New preset. Edit the two answers and use Add answer for up to 10.
+Each answer must be unique and can have up to 25 characters. The numbers
+stay in the same order as the points come in.
+
+English voice examples
 Hold the configured key, say one command and release it.
   "Win game" starts the first default preset.
   "Lock prediction" closes voting early.
   "Resolve yes" or "resolve no" immediately settles the named outcome.
+  "Resolve option three" immediately pays out the third answer.
   "Refund prediction" requires "confirm refund" within 15 seconds.
 
 After sign-in, starting a preset creates a real prediction. Spoken

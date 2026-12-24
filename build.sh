@@ -13,5 +13,5 @@ if [[ "${1:-}" = "--publisher" ]]; then
   refs+=("-resource:out/publisher.id,publisher.id")
   target="out/publish/PredictShift.Runtime.dll"
 fi
-dotnet "$CSC" -noconfig -nostdlib+ -langversion:latest -deterministic+ -nologo -optimize+ -target:library -platform:x64 -resource:out/Dock.html,Dock.html -resource:web/keys.json,keys.json -out:"$target" "${refs[@]}" src/*.cs
+dotnet "$CSC" -noconfig -nostdlib+ -langversion:latest -deterministic+ -nologo -optimize+ -target:library -platform:x64 -resource:out/Dock.html,Dock.html -resource:web/keys.json,keys.json -resource:web/speech.json,speech.json -out:"$target" "${refs[@]}" src/*.cs
 
