@@ -1,12 +1,12 @@
-# PredictShift 0.3.0 build guide
+# PredictShift 0.3.1 build guide
 
 The Windows plugin has two DLLs. PredictShift.dll registers the Qt dock, requests a panel from OBS Browser, and hosts .NET Framework 4.8 inside OBS. PredictShift.Runtime.dll contains the embedded HTML, local server, speech capture, prediction controller and Twitch client. The installer uses the standard OBS 33 plugin layout under %ProgramData%\obs-studio\plugins\PredictShift. The runtime lives in its data subdirectory.
 
 ## Before you build
 
-The repository and GitHub source archives contain source only. Streamers can use the [release installer](https://github.com/SqueezeMeDeep/PredictShift/releases/tag/v0.3.0) without registering an app. Generated DLLs and the public app ID are excluded from Git. The native bridge logs its own version 0.2.0. The dock's Settings panel reports the complete product version.
+The repository and GitHub source archives contain source only. Streamers can use the [release installer](https://github.com/SqueezeMeDeep/PredictShift/releases/tag/v0.3.1) without registering an app. Generated DLLs and the public app ID are excluded from Git. The native bridge logs its own version 0.2.0. The dock's Settings panel reports the complete product version.
 
-To try the UI locally with sample data, run `python pack.py` and open `out/PredictShift-Preview.html`. The preview simulates phrases and has no Twitch connection. The additional PredictShift-0.3.0-Preview.html walkthrough opens on a four-answer example. The speech commands and starter language data in web/speech.json are shared between the UI and the managed DLL. Dock translations are in web/strings.json.
+To try the UI locally with sample data, run `python pack.py` and open `out/PredictShift-Preview.html`. The preview simulates phrases and has no Twitch connection. The additional PredictShift-0.3.1-Preview.html walkthrough opens on a four-answer example. The speech commands and starter language data in web/speech.json are shared between the UI and the managed DLL. Dock translations are in web/strings.json.
 
 ## Rebuild the DLLs
 
@@ -46,18 +46,19 @@ python tests/host.py
 python tests/keys.py
 python tests/preview.py
 python tests/languages.py
+python tests/updates.py
 python tests/check_plugin.py "C:\Program Files\obs-studio"
 ~~~
 
-The automated tests simulate Helix, login and recognized phrases. The browser tests exercise both the live dock code on a local test service and the standalone sample preview. The import check compares native symbols with the installed OBS libraries. Run [Windows checks](tests/WINDOWS.md) for real OBS startup, device capture and removal.
+The automated tests simulate GitHub releases, Helix, login and recognized phrases. The browser tests exercise both the live dock code on a local test service and the standalone sample preview. The import check compares native symbols with the installed OBS libraries. Run [Windows checks](tests/WINDOWS.md) for real OBS startup, device capture and removal.
 
 ## Package the manual ZIP and checksums
 
 After building a Twitch-enabled installer with the embedded ID, extract it using 7-Zip. Run the packaging script with the setup path, extracted directory and destination. The script compares the embedded managed runtime against the publisher build and checks the native bridge and bundled assets. It includes only the selected installation files and documentation. Keep the setup and the resulting ZIP and checksum file together.
 
 ~~~powershell
-7z x out/PredictShift-0.3.0-Setup-x64.exe -oout/extracted
-python tools/package.py out/PredictShift-0.3.0-Setup-x64.exe out/extracted dist
+7z x out/PredictShift-0.3.1-Setup-x64.exe -oout/extracted
+python tools/package.py out/PredictShift-0.3.1-Setup-x64.exe out/extracted dist
 ~~~
 
 For a new version, update the release references and installer and runtime version numbers together. Run the tests before tagging. Review the source tree for personal settings, tokens, local logs and generated files.

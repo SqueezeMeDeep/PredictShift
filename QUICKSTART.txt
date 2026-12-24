@@ -1,9 +1,9 @@
-PredictShift 0.3.0   |   Twitch edition   |   OBS Studio 33 for Windows x64
+PredictShift 0.3.1   |   Twitch edition   |   OBS Studio 33 for Windows x64
 
 1. Close OBS. If you have the practice plugin, install this version over
    it. Your presets and shortcuts are kept. If you ran the old 0.1 tray
    app, quit it so it cannot respond to the same keys.
-2. Run PredictShift-0.3.0-Setup-x64.exe. This test build is unsigned.
+2. Run PredictShift-0.3.1-Setup-x64.exe. This test build is unsigned.
 3. Reopen OBS normally. If hidden, select Docks > PredictShift.
 4. Click Sign in with Twitch above the presets. Check the broadcaster
    account and approve prediction management. If the browser does not
@@ -51,3 +51,9 @@ Log for PredictShift if the dock is missing. Safe Mode disables plugins.
 To remove the connection, choose Settings > Disconnect Twitch in the
 dock. Close OBS and uninstall PredictShift from Windows Installed apps.
 Presets and shortcuts stay on the PC.
+
+Optional updates
+Open Settings in the dock, enable Notify me about new releases and click Save settings.
+Checks include betas and run at most once a day when OBS is idle.
+Check for updates works even with notifications off. Close OBS before
+running a downloaded installer. Nothing installs automatically.
