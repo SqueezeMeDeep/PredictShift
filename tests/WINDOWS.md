@@ -20,3 +20,10 @@ Run on a test PC with the standard build of OBS Studio 33.0.3 x64, OBS Browser e
 - Test Esc, Cancel and Reset to F8. Enable action hotkeys and try using an occupied function key for push-to-talk. Confirm the conflict is reported. Check that editing a preset or recording a shortcut does not trigger another prediction.
 - Test sign-in using an eligible broadcaster. Confirm the only requested scope is channel:manage:predictions. Test canceled approval, re-opening the browser and fallback device code. No streamer should be asked for a client ID. After approval, verify the button is replaced with Signed in on Twitch and the right @username. Verify this also happens when restarting OBS. Disconnect and check the button returns.
 - Check channel identity and totals against Twitch. Verify an external settlement invalidates any pending confirmation. Test connection loss, reconnect, token renewal and sign-out. Test real payouts only with informed participants and an agreed outcome.
+
+## Language and multiple answers
+
+- Install over 0.2.3. Check custom presets and push-to-talk. Switch through each language, restart OBS and inspect the saved selection.
+- Match the installed speech recognizer to each supported language. In practice, try the third answer of four, the tenth answer of ten and the two-step refund. Try an out-of-range number. Check the history after each action.
+- Remove or disable the speech recognizer on a test profile and verify the missing-pack notice and manual controls.
+- Start a custom round through Twitch. Compare the dock order, percentages and point counts. Confirm that a completed round cannot be settled a second time.

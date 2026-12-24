@@ -14,6 +14,10 @@ class Fake : HttpMessageHandler {
     public bool Empty=true,Denied,Reject,Foreign;
     public int PostCount,PatchCount,RefreshCount;
     public string last="";
+    public string[] Titles={"Yes","No"};
+    public bool ReverseOnLock;
+    public bool DuplicateId;
+    public string Winner=null;
     static HttpResponseMessage Reply(object x,int code=200)=>new HttpResponseMessage((HttpStatusCode)code){Content=new StringContent(Json.Write(x))};
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage req,CancellationToken token){
         var path=req.RequestUri.AbsolutePath;
@@ -34,17 +38,22 @@ class Fake : HttpMessageHandler {
             using var doc=JsonDocument.Parse(last);
             Suite.Assert(doc.RootElement.GetProperty("broadcaster_id").GetString()=="127","broadcaster ID");
             Suite.Assert(doc.RootElement.GetProperty("prediction_window").GetInt32()>0,"duration");
-            Empty=false;Status="ACTIVE";
+            Titles=doc.RootElement.GetProperty("outcomes").EnumerateArray().Select(x=>x.GetProperty("title").GetString()).ToArray();
+            Suite.Assert(Titles.Length>=2&&Titles.Length<=10,"outcome count");
+            Empty=false;Status="ACTIVE";Winner=null;
         }
         if(req.Method.Method=="PATCH"){
             PatchCount++;
             using var doc=JsonDocument.Parse(last);
             Suite.Assert(doc.RootElement.GetProperty("id").GetString()==Id,"stable round ID");
             Status=doc.RootElement.GetProperty("status").GetString();
+            if(ReverseOnLock&&Status=="LOCKED")Array.Reverse(Titles);
+            if(Status=="RESOLVED")Winner=doc.RootElement.GetProperty("winning_outcome_id").GetString();
         }
         if(Empty)return Reply(new{data=Array.Empty<int>()});
         return Reply(new{data=new[]{new{id=Id,broadcaster_id="127",status=Status,created_at="2026-12-23T21:00:00Z",prediction_window=120,title="Win?",
-            outcomes=new[]{new{id="first",title=Foreign?"A":"Yes",users=123,channel_points=777},new{id="second",title="No",users=7,channel_points=29}}}}});
+            outcomes=Titles.Select((name,i)=>new{id=i==0||DuplicateId?"first":i==1?"second":"id-"+(i+1),
+            title=i==0&&Foreign?"A":name,users=i==0?123:7,channel_points=i==0?777:29}).ToArray()}}});
     }
 }
 class Suite {
@@ -166,6 +175,59 @@ class Suite {
         fake.Status="ACTIVE";now+=5000;ctrl.Pulse();
         fake.Reject=true;Refused(()=>Speak("resolve yes"),"voice lock failed");
         Assert(ctrl.current!=null&&!ctrl.current.locked&&fake.Status=="ACTIVE"&&ctrl.history.Count==paid,"failed lock never settles");
+        // Valid custom Twitch rounds can be managed even when started outside the dock.
+        fake.Titles=new[]{"Top 5","Top 10","Top 20","Other"};fake.Id="outside";fake.Status="ACTIVE";
+        now+=10000;ctrl.Pulse();
+        Assert(!ctrl.external&&!ctrl.CanRepeat&&ctrl.current.outcomes.Length==4,"outside four-choice round");
+        int before=fake.PatchCount;
+        Refused(()=>Speak("resolve yes"),"binary command on non-binary round");
+        Refused(()=>Speak("resolve option five"),"nonexistent fifth option");
+        Refused(()=>Speak("resolve option three",.82f),"weak multi command");
+        Refused(()=>Do("opt0"),"invalid index");Refused(()=>Do("yes"),"wrong hotkey");
+        Assert(fake.PatchCount==before,"no lock on invalid actions");
+        Speak("resolve option three");
+        Assert(fake.Winner=="id-3"&&ctrl.history[0].winner=="Top 20"&&ctrl.history[0].points==864,"correct Twitch ID, total and label");
+        fake.Id="new-ten";fake.Status="ACTIVE";fake.Titles=Enumerable.Range(1,10).Select(n=>"Place "+n).ToArray();
+        now+=11000;ctrl.Pulse();Do("lock");Do("opt10");var tenTicket=ctrl.Intent("confirm");
+        Refused(()=>Speak("resolve option three"),"conflicting numbered command");
+        ctrl.Run(tenTicket);Assert(fake.Winner=="id-10","tenth manual outcome");
+        Refused(()=>ctrl.Run(tenTicket),"duplicate manual payout");
+        fake.Id="swap";fake.Status="ACTIVE";fake.ReverseOnLock=true;fake.Winner=null;
+        now+=10000;ctrl.Pulse();Refused(()=>Speak("resolve option two"),"changed order at lock");
+        Assert(fake.Winner==null&&ctrl.blocked,"changed choices blocked");
+        fake.ReverseOnLock=false;now+=10000;ctrl.Pulse();Do("opt2");
+        var staleTicket=ctrl.Intent("confirm");Array.Reverse(fake.Titles);now+=10000;ctrl.Pulse();
+        Refused(()=>ctrl.Run(staleTicket),"reordered answer after manual selection");
+        fake.DuplicateId=true;now+=10000;ctrl.Pulse();
+        Assert(ctrl.external,"duplicate outcome IDs blocked");
+        fake.DuplicateId=false;fake.Empty=true;now+=10000;ctrl.Pulse();
+        foreach(var invalid in new[]{new[]{"One"},new[]{"X"," x "},new[]{"A"," "},new[]{"X",new string('x',26)},Enumerable.Range(0,11).Select(i=>"x"+i).ToArray()}){
+            var bad=ctrl.Intent("save");bad.preset=new Preset("","Invalid?","invalid test",10,1){answers=invalid};
+            Refused(()=>ctrl.Run(bad),"invalid answers");
+        }
+        var custom=ctrl.Intent("save");
+        custom.preset=new Preset("","Our placement?","último círculo",90,1){answers=new[]{"First","Second","Third","Other"}};
+        ctrl.Run(custom);
+        var foreign=ctrl.Intent("settings");foreign.lang="xx-XX";Refused(()=>ctrl.Run(foreign),"unknown language");
+        foreach(var entry in Language.All){
+            string lang=entry.Key;Language l=entry.Value;
+            var options=ctrl.Intent("settings");options.lang=lang;ctrl.Run(options);
+            Assert(config.presets[0].q==l.questions[0]&&config.presets.Last().alias=="último círculo","starter translation and custom preservation "+lang);
+            Assert(config.presets.All(x=>x.alias.Length<=28&&x.q.Length<=45),"starter limits");
+            fake.Id=lang+"-multi";Speak("último círculo");
+            Assert(fake.Titles.SequenceEqual(custom.preset.answers)&&ctrl.Phrases().Contains(l.Option(2)),"create four outcomes and voice "+lang);
+            Speak(l.Option(2));Assert(fake.Winner=="id-3","numbered settlement "+lang);
+            fake.Id=lang+"-binary";Speak(l.aliases[0]);Assert(fake.Titles.SequenceEqual(l.pair),"local yes no "+lang);
+            Speak(l.commands[1]);Assert(fake.Winner=="first","local resolve yes "+lang);
+            fake.Id=lang+"-refund";Speak(l.aliases[1]);Speak(l.commands[3]);Speak(l.commands[4]);
+            Assert(fake.Status=="CANCELED","translated refund "+lang);
+            var cfg2=Json.Parse<Settings>(Json.Write(config));
+            Assert(cfg2.lang==lang&&cfg2.presets.Last().answers.Length==4,"saved settings "+lang);
+            var reserved=ctrl.Intent("save");reserved.preset=new Preset("","Bad?",l.Option(2),60,1);
+            Refused(()=>ctrl.Run(reserved),"reserved numbered command "+lang);
+        }
+        Assert(Language.Matches("es-ES","es-MX")&&Language.Matches("fr-FR","fr-CA")&&Language.Matches("pt-BR","pt-BR")&&!Language.Matches("pt-BR","pt-PT")&&!Language.Matches("de-DE","en-US"),"installed recognizer selection");
+        var backEnglish=ctrl.Intent("settings");backEnglish.lang="en-US";ctrl.Run(backEnglish);
         remote.Logout();ctrl.Pulse();Assert(!remote.Live&&ctrl.current==null,"logout reset");
         var hostTest=new Host(config,"",()=>{},remote);
         var reply=hostTest.Handle(new Request{a="state"});
