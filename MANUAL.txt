@@ -1,4 +1,4 @@
-PredictShift 0.3.0 beta | Manual install for standard Windows x64 OBS 33.0.3
+PredictShift 0.3.1 beta | Manual install for standard Windows x64 OBS 33.0.3
 
 Most users should run the Setup EXE from the official GitHub release instead.
 Choose one installation method to avoid duplicate plugins.
@@ -21,5 +21,5 @@ move only the PredictShift folder out of plugins. Restore your backup if
 needed. Settings in your Windows profile stay on this PC.
 
 Source and license
-https://github.com/SqueezeMeDeep/PredictShift/tree/v0.3.0
+https://github.com/SqueezeMeDeep/PredictShift/tree/v0.3.1
 GPL-2.0-or-later. See LICENSE and the Lucide notice in PredictShift/data.

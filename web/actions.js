@@ -65,8 +65,16 @@ function settings(){
  <label class="top"><input type="checkbox" name="hotkeys" ${state.hotkeys?'checked':''}>${t('Enable action hotkeys')}</label>
  <details><summary>${t('Keyboard and Stream Deck')}</summary><p>${t('Yes and No keys only work on Yes/No predictions.')}</p>
  ${actions.map((x,i)=>'<label class="key">'+t(x)+select('k'+i,hot[i])+'</label>').join('')}</details>
- <button class="primary full">${t('Save settings')}</button></form><p class="buildTag">PredictShift 0.3.0 · ${state.configured?"Twitch":t("Offline")}</p>`,'settings')
+ ${hostMode?`<div class="updatePrefs">
+ <label><input type="checkbox" name="notifyUpdates" ${state.notifyUpdates?'checked':''}>${t('Notify me about new releases')}</label>
+ <p class="hint">${t('Checks GitHub once a day when OBS is idle. Includes betas.')}</p>
+ <button type="button" class="full" data-a="checkUpdates">${t('Check for updates')}</button>
+ <p id="updateStatus" class="hint" role="status"></p>
+ <button type="button" id="getInstaller" class="full" data-a="downloadUpdate" hidden></button>
+ </div>`:''}
+ <button class="primary full">${t('Save settings')}</button></form><p class="buildTag">PredictShift 0.3.1 · ${state.configured?"Twitch":t("Offline")}</p>`,'settings')
  showPack(state.lang)
+ drawUpdates()
  $('#language').onchange=e=>showPack(e.target.value)
 }
 function historyView(){
@@ -104,6 +112,8 @@ document.addEventListener('click',async e=>{
   if(a==='addAnswer'&&values.length<10)values.push('')
   return answers(values,a==='drop'?i:values.length-1)
  }
+ case 'checkUpdates':return send(a)
+ case 'downloadUpdate':case 'hideUpdate':return send(a,{id:b.dataset.tag})
  case 'history':return historyView()
  case 'settings':settings();if(hostMode)poll();return
  case 'recordPTT':return recordBinding()
@@ -145,7 +155,7 @@ document.addEventListener('submit',e=>{
   if(recording||!d.ptt)return
   if(d.hotkeys&&keys.includes(d.ptt.split('+').pop()))return fail('This key is assigned to an action. Choose another key.')
   if(d.hotkeys&&new Set(keys).size!==6)return fail('Choose a different function key for each action.')
-  return send('settings',{lang:d.lang,voice:!!d.voice,ptt:d.ptt,hotkeys:!!d.hotkeys,keys})
+  return send('settings',{lang:d.lang,notifyUpdates:!!d.notifyUpdates,voice:!!d.voice,ptt:d.ptt,hotkeys:!!d.hotkeys,keys})
  }
 
 })

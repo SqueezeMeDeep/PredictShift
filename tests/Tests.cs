@@ -64,11 +64,13 @@ class Suite {
         if(args.Contains("--serve")){
             bool publisher=args.Contains("--publisher");
             var s=new Settings{secret="test-only",client=publisher?"mockclient123":""};
-            var host=new Host(s,File.ReadAllText("out/Dock.html"),()=>{},new Twitch(s,()=>{},new Fake()),publisher?0:17641);
+            var host=new Host(s,File.ReadAllText("out/Dock.html"),()=>{},new Twitch(s,()=>{},new Fake()),publisher?0:17641,new Updates(new ReleaseFeed()));
+            host.DownloadInstaller=url=>Console.WriteLine("installer "+url);
             host.OpenUrl=url=>Console.WriteLine("browser "+url);
             host.Start();Console.WriteLine("ready "+host.Port);Console.Out.Flush();
             Thread.Sleep(90000);host.Stop();return;
         }
+        ReleaseFeed.Run();
         foreach(var key in new[]{("F8",119),("V",86),("Space",32),("Left Ctrl",162),("Right Alt",165),("Mouse 4",5),("Mouse 5",6),("Middle click",4),("Num 2",98),("F24",135),("9",57),("Backtick",192)}){
             var b=Shortcut.Parse(key.Item1);
             Assert(b!=null&&b.IsDown(n=>n==key.Item2)&&!b.IsDown(n=>false),"key mapping "+key.Item1);

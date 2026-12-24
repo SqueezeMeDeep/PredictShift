@@ -2,11 +2,11 @@
 
 Run Twitch Channel Points predictions without leaving your game or waiting for a mod. Hold **F8**, say **“win game”**, and release. Chat can vote on **“Will we win this game?”** for two minutes. When the match ends, say **“resolve yes”** or **“resolve no”** to pay out.
 
-**Windows x64 · OBS Studio 33.0.3 · v0.3.0 beta**
+**Windows x64 · OBS Studio 33.0.3 · v0.3.1 beta**
 
-### [Download PredictShift for Windows](https://github.com/SqueezeMeDeep/PredictShift/releases/download/v0.3.0/PredictShift-0.3.0-Setup-x64.exe)
+### [Download PredictShift for Windows](https://github.com/SqueezeMeDeep/PredictShift/releases/download/v0.3.1/PredictShift-0.3.1-Setup-x64.exe)
 
-The **Setup EXE** is all you need. It adds the dock to OBS and includes the Twitch app registration. No extra app, custom dock URL or developer account is required. This beta is unsigned. Only run a copy you trust from the [official release](https://github.com/SqueezeMeDeep/PredictShift/releases/tag/v0.3.0).
+The **Setup EXE** is all you need. It adds the dock to OBS and includes the Twitch app registration. No extra app, custom dock URL or developer account is required. This beta is unsigned. Only run a copy you trust from the [official release](https://github.com/SqueezeMeDeep/PredictShift/releases/tag/v0.3.1).
 
 <img src="docs/SignIn.png" width="31%" alt="Sign in with Twitch above the presets"> <img src="docs/Connected.png" width="31%" alt="Signed in on Twitch with four playable presets"> <img src="docs/Voting.png" width="31%" alt="Voting open with 68 percent of Channel Points on Yes and 32 percent on No">
 
@@ -24,12 +24,18 @@ Live predictions require a channel with [Twitch Channel Points Predictions](http
 
 **Want a dry run?** Before signing in, click the gear and choose **Practice offline with sample points**. If the dock says **Demo**, the numbers are simulated and nothing appears on Twitch. Signing in ends practice. Start a fresh prediction once your channel name appears.
 
+## Check for updates
+
+Install 0.3.1 manually if you're using an older version. Open **Settings → Notify me about new releases** and click **Save settings**. This option starts off. Once enabled, PredictShift checks GitHub on startup when due, then at most once every 24 hours. Automatic checks and notices wait while you stream, record or run a prediction.
+
+**Check for updates** works even with notifications off. Both checks include betas and send no Twitch credentials, channel information or predictions to GitHub. Dismiss a notice to skip just that release. Selecting **Download** opens the Windows installer link in your browser. Close OBS before running it.
+
 <details>
 <summary>Manual installation and file verification</summary>
 
-Download the [Windows ZIP](https://github.com/SqueezeMeDeep/PredictShift/releases/download/v0.3.0/PredictShift-0.3.0-Windows-x64.zip), extract it, then follow [MANUAL.txt](MANUAL.txt). Use just one installation method. GitHub's automatic source archives contain code only.
+Download the [Windows ZIP](https://github.com/SqueezeMeDeep/PredictShift/releases/download/v0.3.1/PredictShift-0.3.1-Windows-x64.zip), extract it, then follow [MANUAL.txt](MANUAL.txt). Use just one installation method. GitHub's automatic source archives contain code only.
 
-In PowerShell, run `Get-FileHash .\PredictShift-0.3.0-Setup-x64.exe -Algorithm SHA256` in the download folder and compare the result with [SHA256SUMS.txt](https://github.com/SqueezeMeDeep/PredictShift/releases/download/v0.3.0/SHA256SUMS.txt). Skip installation if the values differ.
+In PowerShell, run `Get-FileHash .\PredictShift-0.3.1-Setup-x64.exe -Algorithm SHA256` in the download folder and compare the result with [SHA256SUMS.txt](https://github.com/SqueezeMeDeep/PredictShift/releases/download/v0.3.1/SHA256SUMS.txt). Skip installation if the values differ.
 
 </details>
 
@@ -90,7 +96,7 @@ Voice requires a compatible local Windows speech recognizer visible to .NET Fram
 | What you see | What to check |
 | --- | --- |
 | The dock is missing | Reopen OBS normally with third-party plugins and OBS Browser enabled. Choose **Docks → PredictShift**. Search the current OBS log for `[PredictShift]`. |
-| Demo or 382 sample viewers | Choose **Sign in with Twitch** above the presets. If absent, check the gear for **0.3.0 · Twitch**. Install the release EXE over the offline build with OBS closed. |
+| Demo or 382 sample viewers | Choose **Sign in with Twitch** above the presets. If absent, check the gear for **0.3.1 · Twitch**. Install the release EXE over the offline build with OBS closed. |
 | The wrong @username | Choose **Settings → Disconnect Twitch**. Switch accounts in your browser, then reconnect. |
 | Nothing appears for viewers | Check the @username, the dock response and **Stream Manager → Manage Predictions**. Verify Channel Points are enabled before retrying. Only one prediction can run at a time. |
 | Check this prediction on Twitch | Verify that the round has 2–10 distinct answers. If the dock cannot verify its options, finish it on Twitch. |

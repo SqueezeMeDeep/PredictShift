@@ -40,7 +40,40 @@ function live(p){
  const buttons=lock?(p.binary?`<div class="buttons"><button data-a="yes" class="positive">${t('{0} wins',h(list[0].title))}</button><button data-a="no" class="negative">${t('{0} wins',h(list[1].title))}</button></div>`:''):`<div class="buttons"><button class="primary fav" data-a="lock">${icon('LockKeyhole',16)}${t('Lock voting')}</button><button data-a="refund">${icon('RotateCcw',15)}${t('Refund')}</button></div>`
  return `<div class="live"><div class="row">${status}${pending?'':time}</div><h2>${h(p.q)}</h2>${confirm}${graph}${pending?'':buttons+(p.canRepeat===false?'':sw('repeat',t('Auto-repeat'),state.repeat,'Repeat2'))}</div>`
 }
+const updateMessages={
+ checking:'Checking GitHub…', current:'You’re up to date.', failed:'Could not check GitHub. Try again later.',
+ new:'Close OBS before running the installer.', openFailed:'Could not open the browser. Try again.',
+ saveFailed:'Could not save the update settings.'
+}
+function drawUpdates(){
+ const bar=$('#updateBar'),tag=state.update
+ bar.hidden=!hostMode||!tag||!state.showUpdate||wasOffline||state.listening||state.current||state.next||state.code
+ const label=t('Download {0}',tag)
+ if(!bar.hidden){
+  const download=$('#updateBar [data-a=downloadUpdate]'),dismiss=$('[data-a=hideUpdate]')
+  if(download.dataset.tag!==tag||bar.lang!==state.lang){
+   bar.lang=state.lang
+   download.dataset.tag=dismiss.dataset.tag=tag
+   download.innerHTML=icon('ExternalLink',14)+'<span>'+h(t('Update available'))+' · '+h(label)+'</span>'
+   download.title=t('Close OBS before running the installer.')
+   dismiss.title=t('Dismiss this version')
+   dismiss.setAttribute('aria-label',dismiss.title)
+   dismiss.innerHTML=icon('X',15)
+  }
+ }
+ const status=$('#updateStatus')
+ if(!status||!panel.open)return
+ const check=$('[data-a=checkUpdates]'),get=$('#getInstaller')
+ check.disabled=!!state.checking||wasOffline
+ const text=state.checking?t('Checking GitHub…'):state.checkStatus?t(updateMessages[state.checkStatus]):tag&&state.notifyUpdates?t('Close OBS before running the installer.'):''
+ if(status.textContent!==text)status.textContent=text
+ get.hidden=!tag||wasOffline||state.checking||(!state.notifyUpdates&&!['new','openFailed','saveFailed'].includes(state.checkStatus))
+ if(!get.hidden&&(get.dataset.tag!==tag||get.textContent!==label)){
+  get.dataset.tag=tag;get.textContent=label
+ }
+}
 function draw(){
+ drawUpdates()
  document.documentElement.lang=state.lang
  for(const [action,label] of [['history','History'],['settings','Settings'],['voice','Voice commands']]){
   const b=$('[data-a='+action+']');b.title=t(label);b.setAttribute('aria-label',t(label))

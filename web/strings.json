@@ -940,5 +940,77 @@
   "Échec du renouvellement. Nouvel essai en cours…",
   "Sitzung konnte nicht erneuert werden. Neuer Versuch folgt.",
   "Não foi possível renovar a sessão. Tentando novamente…"
+ ],
+ "Notify me about new releases": [
+  "Avisarme de nuevas versiones",
+  "Me prévenir des nouvelles versions",
+  "Über neue Versionen informieren",
+  "Avisar sobre novas versões"
+ ],
+ "Checks GitHub once a day when OBS is idle. Includes betas.": [
+  "Consulta GitHub una vez al día cuando OBS está inactivo. Incluye versiones beta.",
+  "Vérifie GitHub une fois par jour quand OBS est inactif. Versions bêta incluses.",
+  "Prüft GitHub einmal täglich, wenn OBS inaktiv ist. Inklusive Betaversionen.",
+  "Verifica o GitHub uma vez por dia quando o OBS está inativo. Inclui versões beta."
+ ],
+ "Check for updates": [
+  "Buscar actualizaciones",
+  "Rechercher des mises à jour",
+  "Nach Updates suchen",
+  "Verificar atualizações"
+ ],
+ "Checking GitHub…": [
+  "Consultando GitHub…",
+  "Vérification sur GitHub…",
+  "GitHub wird geprüft…",
+  "Verificando o GitHub…"
+ ],
+ "Update available": [
+  "Actualización disponible",
+  "Mise à jour disponible",
+  "Update verfügbar",
+  "Atualização disponível"
+ ],
+ "Download {0}": [
+  "Descargar {0}",
+  "Télécharger {0}",
+  "{0} herunterladen",
+  "Baixar {0}"
+ ],
+ "Close OBS before running the installer.": [
+  "Cierra OBS antes de ejecutar el instalador.",
+  "Fermez OBS avant de lancer le programme d’installation.",
+  "Schließe OBS vor dem Start der Installation.",
+  "Feche o OBS antes de executar o instalador."
+ ],
+ "You’re up to date.": [
+  "Ya tienes la última versión.",
+  "Votre version est à jour.",
+  "Du bist auf dem neuesten Stand.",
+  "Você está usando a versão mais recente."
+ ],
+ "Could not check GitHub. Try again later.": [
+  "No se pudo consultar GitHub. Inténtalo más tarde.",
+  "GitHub est inaccessible. Réessayez plus tard.",
+  "GitHub ist nicht erreichbar. Versuche es später erneut.",
+  "Não foi possível consultar o GitHub. Tente novamente mais tarde."
+ ],
+ "Could not open the browser. Try again.": [
+  "No se pudo abrir el navegador. Inténtalo de nuevo.",
+  "Impossible d’ouvrir le navigateur. Réessayez.",
+  "Browser konnte nicht geöffnet werden. Versuche es erneut.",
+  "Não foi possível abrir o navegador. Tente novamente."
+ ],
+ "Could not save the update settings.": [
+  "No se pudieron guardar los ajustes de actualización.",
+  "Impossible d’enregistrer les paramètres de mise à jour.",
+  "Update-Einstellungen konnten nicht gespeichert werden.",
+  "Não foi possível salvar as configurações de atualização."
+ ],
+ "Dismiss this version": [
+  "Omitir esta versión",
+  "Ignorer cette version",
+  "Diese Version ausblenden",
+  "Ignorar esta versão"
  ]
 }

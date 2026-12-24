@@ -3,6 +3,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <OutputType>Exe</OutputType>
     <DefineConstants>PORTABLE_TEST</DefineConstants>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <NuGetAudit>false</NuGetAudit>
   </PropertyGroup>
   <ItemGroup>
@@ -13,5 +14,7 @@
     <EmbeddedResource Include="../web/keys.json" LogicalName="keys.json" />
     <Compile Include="../src/Twitch.cs" />
     <Compile Include="../src/Host.cs" />
+    <Compile Include="../src/Updates.cs" />
+    <Compile Include="../src/Assembly.cs" />
   </ItemGroup>
 </Project>
