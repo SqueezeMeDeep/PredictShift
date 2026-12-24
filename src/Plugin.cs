@@ -35,6 +35,14 @@ public static class Plugin {
         if(import){cfg.client=cfg.access=cfg.refresh="";}
         return cfg;
     }
+    [DllImport("obs-frontend-api.dll",CallingConvention=CallingConvention.Cdecl,ExactSpelling=true)]
+    [return:MarshalAs(UnmanagedType.I1)]static extern bool obs_frontend_streaming_active();
+    [DllImport("obs-frontend-api.dll",CallingConvention=CallingConvention.Cdecl,ExactSpelling=true)]
+    [return:MarshalAs(UnmanagedType.I1)]static extern bool obs_frontend_recording_active();
+    static bool OnAir(){
+        try{return obs_frontend_streaming_active()||obs_frontend_recording_active();}
+        catch{return true;} // When activity is unknown, allow only a manual check.
+    }
     static void Browser(string address){
         var uri=new Uri(address);
         if(uri.Scheme!="https"||uri.Host!="www.twitch.tv"||uri.AbsolutePath!="/activate")throw new Failed("Twitch authorization link unavailable.");
@@ -102,6 +110,9 @@ public static class Plugin {
             using(var reader=new StreamReader(assembly.GetManifestResourceStream("Dock.html")))page=reader.ReadToEnd();
             host=new Host(config,page,Save,port:0);
             host.OpenUrl=Browser;
+            host.OnAir=OnAir;
+            // Host supplies a URL constructed from the verified numeric tag only.
+            host.DownloadInstaller=url=>Process.Start(new ProcessStartInfo(url){UseShellExecute=true});
             host.Start();
             keys=new Thread(InputLoop){IsBackground=true,Name="PredictShift input"};
             keys.SetApartmentState(ApartmentState.MTA);

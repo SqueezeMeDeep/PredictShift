@@ -15,7 +15,7 @@ public class Preset {
     }
 }
 public class Options {
-    public bool voice=true,hotkeys=false;
+    public bool voice=true,hotkeys=false,notifyUpdates=false;
     public string ptt="F8",lang=Language.Default;
     public string[] keys={"F6","F7","F9","F10","F11","F12"};
 }
@@ -26,6 +26,8 @@ public class Settings : Options {
         new Preset("3","Will we finish top 5?","top five",120,2),
         new Preset("4","Will we survive off spawn?","survive spawn",60,3)
     };
+    public long lastUpdateCheck;
+    public string availableTag="",dismissedTag="";
     public string client="", access="", refresh="";
 #if !PORTABLE_TEST
     [System.Web.Script.Serialization.ScriptIgnore]
@@ -201,6 +203,8 @@ public class Controller {
         Require(Language.All.ContainsKey(r.lang??""),"Choose a supported language.");
         if(r.lang!=cfg.lang){Language.SwitchDefaults(cfg,r.lang);context=Id();Notify("");}
         cfg.ptt=r.ptt;cfg.keys=r.keys;cfg.hotkeys=r.hotkeys;cfg.voice=r.voice;
+        if(!cfg.notifyUpdates&&r.notifyUpdates)cfg.dismissedTag="";
+        cfg.notifyUpdates=r.notifyUpdates;
         Persist();Clear();
     }
     void Settle(string result){

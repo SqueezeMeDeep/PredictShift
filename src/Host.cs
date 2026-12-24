@@ -13,6 +13,48 @@ public class Host {
     string Address=>"http://127.0.0.1:"+Port;
     readonly Settings cfg;
     readonly Twitch twitch;
+    readonly Updates updates;
+    readonly Action saveSettings;
+    public Func<bool> OnAir=()=>false;
+    public Action<string> DownloadInstaller=delegate{};
+    bool checking;
+    string checkStatus="";
+    int generation;
+    bool Quiet=>ctl.current!=null||ctl.next>0||ctl.blocked||twitch.code!=""||OnAir();
+    bool HasUpdate=>Updates.Newer(cfg.availableTag);
+    void CheckUpdates(bool manual){
+        if(stopped||checking)return;
+        if(!manual){
+            long age=Controller.Now()-cfg.lastUpdateCheck;
+            if(!cfg.notifyUpdates||(age>=0&&age<Updates.Day)||Quiet)return;
+        }
+        checking=true;
+        int active=++generation;
+        checkStatus=manual?"checking":"";
+        // Never hold the prediction lock during DNS, HTTP or response parsing.
+        Task.Run(async()=>{
+            string tag=null;
+            try{tag=await updates.Latest().ConfigureAwait(false);}catch(Exception){}
+            lock(gate){
+                if(stopped||generation!=active)return;
+                checking=false;
+                if(tag!=null)cfg.availableTag=tag;
+                checkStatus=!manual?"":tag==null?"failed":HasUpdate?"new":"current";
+                if(tag!=null||!manual){
+                    cfg.lastUpdateCheck=Controller.Now();
+                    try{saveSettings();}catch{checkStatus="saveFailed";}
+                }
+            }
+        });
+    }
+    void SaveOptions(Request r){
+        bool enabled=cfg.notifyUpdates;
+        ctl.Run(r);
+        if(enabled!=cfg.notifyUpdates){
+            if(!cfg.notifyUpdates){generation++;checking=false;checkStatus="";}
+            else CheckUpdates(false);
+        }
+    }
     readonly Controller ctl;
     readonly object gate=new object();
     readonly string page;
@@ -32,8 +74,9 @@ public class Host {
     public volatile string[] speechLanguages;
     public string heard="",voiceError="";
     public Action<string> OpenUrl=delegate{};
-    public Host(Settings settings,string html,Action save,Twitch service=null,int port=17641){
+    public Host(Settings settings,string html,Action save,Twitch service=null,int port=17641,Updates checker=null){
         server=new TcpListener(IPAddress.Loopback,port);
+        updates=checker??new Updates();saveSettings=save;
         cfg=settings;page=html;twitch=service??new Twitch(cfg,save);
         practice=!Configured;
         ctl=new Controller(cfg,twitch){Persist=save};
@@ -52,6 +95,7 @@ public class Host {
                 }
                 if(twitch.Live)practice=false;
                 ctl.Pulse();
+                CheckUpdates(false);
             }catch(Exception ex){ctl.Notify(Error(ex));}
         }
     }
@@ -100,7 +144,20 @@ public class Host {
                 case "exitPractice":
                     if(!Configured||twitch.Live||twitch.code!="")throw new InvalidOperationException("Check the connection first.");
                     practice=false;ctl.Switch();heard="";ctl.Notify("");break;
-                case "settings":ctl.Run(r);voiceError="";heard="";break;
+                case "settings":SaveOptions(r);voiceError="";heard="";break;
+                case "checkUpdates":CheckUpdates(true);break;
+                case "hideUpdate":
+                    if(HasUpdate&&cfg.availableTag==r.id){
+                        cfg.dismissedTag=cfg.availableTag;
+                        try{saveSettings();}catch{checkStatus="saveFailed";}
+                    }
+                    break;
+                case "downloadUpdate":
+                    if(HasUpdate&&cfg.availableTag==r.id){
+                        try{DownloadInstaller(Updates.Download(cfg.availableTag));}
+                        catch{checkStatus="openFailed";}
+                    }
+                    break;
                 case "save":case "remove":ctl.Run(r);break;
                 case "signout":try{twitch.Logout();}finally{practice=!Configured;ctl.Switch();heard="";ctl.Notify("");}break;
                 case "login":
@@ -124,6 +181,9 @@ public class Host {
             }catch(Exception ex){error=Error(ex);}
             var snapshot=new {
                 demo=!twitch.Live,practice,twitch.login,twitch.code,configured=Configured,ctl.context,
+                cfg.notifyUpdates,checking,checkStatus,
+                update=HasUpdate?cfg.availableTag:"",
+                showUpdate=cfg.notifyUpdates&&HasUpdate&&cfg.dismissedTag!=cfg.availableTag&&!Quiet,
                 cfg.presets,cfg.ptt,cfg.lang,speechLanguages,cfg.voice,cfg.keys,cfg.hotkeys,ctl.current,ctl.history,
                 canRepeat=ctl.CanRepeat,ctl.pending,ctl.ticket,ctl.until,ctl.repeat,ctl.next,ctl.blocked,ctl.external,
                 listening,heard,voiceError,msg=ctl.message,msgId=ctl.messageId
@@ -211,6 +271,6 @@ public class Host {
         });
         Task.Run(async()=>{while(!stopped){Pulse();await Task.Delay(200);}});
     }
-    public void Stop(){stopped=true;server.Stop();twitch.Close();}
+    public void Stop(){stopped=true;server.Stop();updates.Dispose();twitch.Close();}
 }
 }
