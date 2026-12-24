@@ -125,10 +125,14 @@ public class Twitch : IChannel {
         string target=Helix;
         object data=null;
         if(method=="GET")target+="?broadcaster_id="+Uri.EscapeDataString(uid)+"&first=1";
-        if(method=="POST")data=new {broadcaster_id=uid,title=p.q,prediction_window=p.sec,outcomes=new[]{new{title="Yes"},new{title="No"}}};
+        if(method=="POST")data=new {broadcaster_id=uid,title=p.q,prediction_window=p.sec,outcomes=p.Labels(cfg.lang).Select(label=>new{title=label}).ToArray()};
         if(method=="PATCH"){
             var d=new Dictionary<string,string>{{"broadcaster_id",uid},{"id",round.id},{"status",action=="lock"?"LOCKED":action=="refund"?"CANCELED":"RESOLVED"}};
-            if(action=="yes"||action=="no")d["winning_outcome_id"]=action=="yes"?round.yesId:round.noId;
+            if(action!="lock"&&action!="refund"){
+                int index=round.Index(action);
+                if(index<0)throw new Failed("Invalid outcome. Check Twitch.");
+                d["winning_outcome_id"]=round.outcomes[index].id;
+            }
             data=d;
         }
         var req=new HttpRequestMessage(new HttpMethod(method),target);
@@ -160,11 +164,12 @@ public class Twitch : IChannel {
             if(v==null||v.broadcaster_id!=uid||String.IsNullOrEmpty(v.id)||(round!=null&&v.id!=round.id))throw new Failed("Unexpected prediction. Waiting for Twitch.");
             if((method=="PATCH"&&v.status!=(action=="lock"?"LOCKED":action=="refund"?"CANCELED":"RESOLVED"))||
                (method!="PATCH"&&v.status!="ACTIVE"&&v.status!="LOCKED"))throw new Failed("Check the latest result on Twitch.");
-            if(v.outcomes==null||v.outcomes.Length!=2||!String.Equals(v.outcomes[0].title,"yes",StringComparison.OrdinalIgnoreCase)||!String.Equals(v.outcomes[1].title,"no",StringComparison.OrdinalIgnoreCase))
+            if(v.outcomes==null||v.outcomes.Length<2||v.outcomes.Length>10||
+                v.outcomes.Any(x=>x==null||String.IsNullOrEmpty(x.id)||String.IsNullOrWhiteSpace(x.title)||x.channel_points<0||x.users<0)||
+                v.outcomes.Select(x=>x.id).Distinct().Count()!=v.outcomes.Length||
+                v.outcomes.Select(x=>x.title.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).Count()!=v.outcomes.Length)
                 return new Round{id=v.id,external=true};
-            Choice y=v.outcomes[0],n=v.outcomes[1];
-            if(String.IsNullOrEmpty(y.id)||String.IsNullOrEmpty(n.id)||y.id==n.id)throw new Failed("Missing outcome. Check Twitch.");
-            return new Round{id=v.id,q=v.title,yes=y.title,no=n.title,yesId=y.id,noId=n.id,locked=v.status=="LOCKED",users=y.users+n.users,y=y.channel_points,n=n.channel_points,
+            return new Round{id=v.id,q=v.title,outcomes=v.outcomes,locked=v.status=="LOCKED",users=v.outcomes.Sum(x=>x.users),
                 end=DateTimeOffset.Parse(v.created_at,CultureInfo.InvariantCulture).ToUnixTimeMilliseconds()+1000L*v.prediction_window};
         }
     }

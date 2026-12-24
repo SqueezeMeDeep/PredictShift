@@ -29,6 +29,7 @@ public class Host {
     long editingUntil;
     public bool Editing=>Interlocked.Read(ref editingUntil)>Controller.Now();
     public volatile bool listening;
+    public volatile string[] speechLanguages;
     public string heard="",voiceError="";
     public Action<string> OpenUrl=delegate{};
     public Host(Settings settings,string html,Action save,Twitch service=null,int port=17641){
@@ -99,7 +100,8 @@ public class Host {
                 case "exitPractice":
                     if(!Configured||twitch.Live||twitch.code!="")throw new InvalidOperationException("Check the connection first.");
                     practice=false;ctl.Switch();heard="";ctl.Notify("");break;
-                case "settings":case "save":case "remove":ctl.Run(r);break;
+                case "settings":ctl.Run(r);voiceError="";heard="";break;
+                case "save":case "remove":ctl.Run(r);break;
                 case "signout":try{twitch.Logout();}finally{practice=!Configured;ctl.Switch();heard="";ctl.Notify("");}break;
                 case "login":
                     if(String.IsNullOrEmpty(cfg.client))throw new InvalidOperationException("Practice build. Live sign-in is not configured.");
@@ -122,8 +124,8 @@ public class Host {
             }catch(Exception ex){error=Error(ex);}
             var snapshot=new {
                 demo=!twitch.Live,practice,twitch.login,twitch.code,configured=Configured,ctl.context,
-                cfg.presets,cfg.ptt,cfg.voice,cfg.keys,cfg.hotkeys,ctl.current,ctl.history,
-                ctl.pending,ctl.ticket,ctl.until,ctl.repeat,ctl.next,ctl.blocked,ctl.external,
+                cfg.presets,cfg.ptt,cfg.lang,speechLanguages,cfg.voice,cfg.keys,cfg.hotkeys,ctl.current,ctl.history,
+                canRepeat=ctl.CanRepeat,ctl.pending,ctl.ticket,ctl.until,ctl.repeat,ctl.next,ctl.blocked,ctl.external,
                 listening,heard,voiceError,msg=ctl.message,msgId=ctl.messageId
             };
             return Json.Write(new {instance,seq=++seq,error,data=snapshot});
@@ -135,7 +137,19 @@ public class Host {
             capture=null;
             if(stopped||Editing)return null;
             if(!Ready){ctl.Notify(SignInFirst);return null;}
-            capture=ctl.Intent("speech");return new List<string>(ctl.Phrases()).ToArray();
+            var phrases=new List<string>(ctl.Phrases());
+            // Recognize invalid winner phrases too, so "option five" on a four-way
+            // round can be rejected by the controller instead of forced to a match.
+            if(ctl.current!=null&&!ctl.external&&!ctl.blocked){
+                var language=Language.Get(cfg.lang);
+                for(int i=0;i<10;i++){
+                    string numbered=language.Option(i);
+                    if(!phrases.Contains(numbered))phrases.Add(numbered);
+                }
+                for(int i=1;i<=2;i++)if(!phrases.Contains(language.commands[i]))phrases.Add(language.commands[i]);
+            }
+            if(ctl.blocked||phrases.Count==0)return null;
+            capture=ctl.Intent("speech");return phrases.ToArray();
         }
         finally{Monitor.Exit(gate);}
     }
