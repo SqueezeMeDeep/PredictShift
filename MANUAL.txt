@@ -1,0 +1,25 @@
+PredictShift 0.2.3 beta | Manual install for standard Windows x64 OBS 33.0.3
+
+Most users should run the Setup EXE from the official GitHub release instead.
+Choose one installation method to avoid duplicate plugins.
+
+1. Exit OBS completely. Extract this ZIP first.
+2. Open %ProgramData%\obs-studio\plugins in File Explorer.
+   If plugins does not yet exist, create it.
+3. If you installed PredictShift through Windows, use the normal Setup EXE
+   to update it. For a previous manual install, move the previous PredictShift
+   folder outside the plugins directory as a backup before continuing.
+4. Copy the entire PredictShift folder from this ZIP into plugins. Windows
+   may require administrator approval. The DLL should now be at
+   %ProgramData%\obs-studio\plugins\PredictShift\PredictShift.dll
+   with the data folder beside it.
+5. Reopen OBS. Choose Docks > PredictShift if hidden. Click Sign in with
+   Twitch and check the displayed channel. See QUICKSTART.txt for controls.
+
+To remove a manual install, disconnect Twitch in the dock, close OBS, then
+move only the PredictShift folder out of plugins. Restore your backup if
+needed. Settings in your Windows profile stay on this PC.
+
+Source and license
+https://github.com/SqueezeMeDeep/PredictShift/tree/v0.2.3
+GPL-2.0-or-later. See LICENSE and the Lucide notice in PredictShift/data.

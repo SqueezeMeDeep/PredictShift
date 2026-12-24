@@ -1,0 +1,43 @@
+PredictShift 0.2.3   |   Twitch edition   |   OBS Studio 33 for Windows x64
+
+1. Close OBS. If you have the practice plugin, install this version over
+   it. Your presets and shortcuts are kept. If you ran the old 0.1 tray
+   app, quit it so it cannot respond to the same keys.
+2. Run PredictShift-0.2.3-Setup-x64.exe. This test build is unsigned.
+3. Reopen OBS normally. If hidden, select Docks > PredictShift.
+4. Click Sign in with Twitch above the presets. Check the broadcaster
+   account and approve prediction management. If the browser does not
+   open, enter the code shown in the dock at https://www.twitch.tv/activate.
+5. Wait for Signed in on Twitch and check your @username in place of
+   the button. Start a preset and watch for Twitch to accept the round.
+
+To try it offline while signed out, open Settings and select Practice
+offline with sample points. Demo rounds never reach Twitch. Signing in
+ends practice. Start a new prediction once you see your channel name.
+
+Change push-to-talk
+  Open the gear icon. Select Change key, press your preferred key or
+  combination, then click Save settings. Examples include V, Ctrl+V,
+  Mouse 4 and Mouse 5. The list works if OBS takes a shortcut first.
+  Esc cancels recording. Reset to F8 restores the default after saving.
+  Action hotkeys must use different keys. Pick a shortcut you won't hit
+  by accident while playing. The shortcut is global while OBS is running.
+
+Use the Windows default mic on your OBS PC with English speech enabled.
+Hold the configured key, say one command and release it.
+  "Win game" starts the first default preset.
+  "Lock prediction" closes voting early.
+  "Resolve yes" or "resolve no" immediately settles the named outcome.
+  "Refund prediction" requires "confirm refund" within 15 seconds.
+
+After sign-in, starting a preset creates a real prediction. Spoken
+winners settle without an additional prompt. Manual button and hotkey
+choices still require confirmation. Use the microphone icon for help.
+
+Requires the standard OBS installation with the Browser plugin enabled
+and .NET Framework 4.8 or later. Check Help > Log Files > View Current
+Log for PredictShift if the dock is missing. Safe Mode disables plugins.
+
+To remove the connection, choose Settings > Disconnect Twitch in the
+dock. Close OBS and uninstall PredictShift from Windows Installed apps.
+Presets and shortcuts stay on the PC.
