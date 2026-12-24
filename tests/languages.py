@@ -38,7 +38,7 @@ try:
    fit()
    p.locator('#edit .primary').click()
    p.locator('dialog').wait_for(state='hidden')
-  p.goto(Path('out/PredictShift-0.3.0-Preview.html').resolve().as_uri())
+  p.goto(Path('out/PredictShift-0.3.1-Preview.html').resolve().as_uri())
   expect(p.locator('.outcome')).to_have_count(4)
   tap('voice');p.locator('[data-text="resolve option three"]').click()
   tap('history');expect(p.locator('dialog')).to_contain_text('6th to 10th won')
