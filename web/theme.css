@@ -178,3 +178,15 @@ dialog .key select{flex:none}
 #packHint{margin-bottom:14px}
 .connectionLine>span{white-space:normal}
 @media(max-width:330px){.bindTitle{flex-wrap:wrap;gap:2px}#recordPTT{min-width:75px;padding:0 6px;max-width:47%}.new{max-width:53%}.toolbar h1{font-size:14px}.brand{flex-shrink:0}#demoTag{flex-shrink:1;min-width:0}.stats{flex-wrap:wrap}}
+
+#updateBar{flex:none;display:flex;align-items:center;justify-content:space-between;background:#302a40;padding:1px 10px;border-top:1px solid #514668}
+#updateBar .quiet{flex:1;justify-content:flex-start;color:#dac7ff;min-height:34px;font-size:12px;text-align:left;overflow-wrap:anywhere;padding:4px 6px}
+#updateBar .icon{min-height:29px;min-width:29px}
+.updatePrefs{border-top:1px solid var(--edge);margin-top:12px;padding:4px 0}
+.updatePrefs label{display:flex;align-items:flex-start;margin-bottom:5px}
+.updatePrefs input{flex:none}
+.updatePrefs .hint{font-size:12px}
+.updatePrefs .full{overflow-wrap:anywhere;height:auto;padding:7px 9px}
+#updateStatus:not(:empty){margin-top:9px}
+#getInstaller{background:#393049;color:#dfceff}
+@media(max-height:300px){#updateBar{max-height:43px;overflow:auto}}

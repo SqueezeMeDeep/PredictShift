@@ -94,7 +94,7 @@ async function send(a,d={}){
  try{
   if(hostMode){let res=await rpc(a,d);accept(res);if(res.error)return}
   else practice(a,d)
-  if(a!=='browser'&&panel.open)closePanel()
+  if(!['browser','checkUpdates','downloadUpdate'].includes(a)&&panel.open)closePanel()
   draw()
  }catch(e){fail(e.message)}
  finally{busy=false}
